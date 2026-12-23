@@ -54,6 +54,8 @@ NIFTY_TO_MACRO_SECTOR = {
 # Verified fallback for NSE-only pilot stock(s) absent from Nifty 750 and BSE active list
 MANUAL_SECTOR_FALLBACK = {
     "INE00Y801016": {"symbol": "AKG", "sector": "Services", "industry": "Commodity Trading", "source": "manual_nse_only_fallback"},
+    "INE514Y01020": {"symbol": "MOKSH", "sector": "Consumer Discretionary", "industry": "Gems, Jewellery And Watches", "source": "manual_nse_only_fallback"},
+    "INE737W01013": {"symbol": "AKASH", "sector": "Industrials", "industry": "Civil Construction", "source": "manual_nse_only_fallback"},
 }
 
 

@@ -97,7 +97,9 @@ Reproduction output: `runs/luo2026-s1-repro-01/` (`results.json`, `catboost_shap
 | India Pilot (`pilot-v2`, 9 feats, 5 pos stocks) | CatBoost (num, 5-seed random) | 0.8661 ± 0.0566 | 0.6384 ± 0.1003 | 0.4154 ± 0.1032 | 0.6154 ± 0.1439 | 98.46% same-stock overlap |
 | **India Expanded (`expanded-v1`, 9 feats, 15 pos ISINs)** | **Logit (num, 5-seed random)** | **0.7709 ± 0.0324** | **0.4115 ± 0.0689** | **0.2889 ± 0.0739** | **0.5429 ± 0.0554** | `100.0%` same-ISIN overlap |
 | **India Expanded (`expanded-v1`, 9 feats, 15 pos ISINs)** | **CatBoost (num, 5-seed random)** | **0.8241 ± 0.0218** | **0.5044 ± 0.0564** | **0.3524 ± 0.0455** | **0.6095 ± 0.0509** | `100.0%` same-ISIN overlap |
-| India (Phase 4 — pending) | BERT+MIL / Fusion (Colab/Kaggle) | — | — | — | — | Ready once PDFs downloaded |
+| **India Expanded v2 (`expanded-v2`, 9 feats, 17 pos ISINs)** | **Logit (num, 5-seed random)** | **0.7285 ± 0.0328** | **0.3341 ± 0.0381** | **0.2179 ± 0.0157** | **0.4487 ± 0.0435** | `99.7%` same-ISIN overlap |
+| **India Expanded v2 (`expanded-v2`, 9 feats, 17 pos ISINs)** | **CatBoost (num, 5-seed random)** | **0.7949 ± 0.0296** | **0.4559 ± 0.0446** | **0.2974 ± 0.0319** | **0.4974 ± 0.0597** | `99.7%` same-ISIN overlap |
+| India (Phase 4 — pending) | BERT+MIL / Fusion (Colab/Kaggle) | — | — | — | — | `expanded-v2.zip` ready |
 
 ### B. Table 8 — Chronological Split (`2015–2020` train: 2,502 / 416 pos; `2021` val: 271 / 47 pos; `2022–2023` test: 170 / 33 pos)
 
@@ -200,3 +202,41 @@ Expanded SEBI enforcement discovery across **`1,776` WTM (`smid=2`, `2019–2026
 - **Cross-country replication finding:** On **both** China S1 (`Luo et al. 2026`, `n = 2,943`, `90` positive stocks) and India `expanded-v1` (`n = 1,878`, `15` positive ISINs), `CatBoost` substantially beats `Logit` under random firm–month splits (`+0.107` / `+0.053` AUC), yet **collapses below `Logit` once issuer overlap is eliminated** — China grouped AUC **`0.6418` vs. `0.6495`**, India grouped AUC **`0.5758` vs. `0.6439`**.
 - **SHAP shares (`expanded-v1` CatBoost):** **`0.1921` Announcement / `0.8079` Market trading** (`CAR` dominates at `0.9306`, >2× #2 `TR` at `0.4226`, followed by `Vol` `0.3492`, `Tra/Cir_Market_Cap` `0.3243`, `ann_sent` `0.2272`, `ann_fog` `0.1580`, `ann_cnt` `0.1422`, `Mretwd` `0.1078`, `MCCR` `0.0834`).
 - **Remaining limitations:** `15` positive ISINs still gives wide grouped-CV std (`±0.14`); `248/313` positive months are `info_financial_pfutp` vs. `65` `trade_based_pfutp`; `human_independent_audit` remains `PENDING`; core protocol remains `DRAFT` / `NOT_EVALUATED`.
+
+---
+
+## 8. Phase 4 (`BERT+MIL` & `BERT+MIL+MLP` Fusion) — Colab / Kaggle Package
+
+Because Windows 11 Smart App Control blocks unsigned local `.pyd` files (`scikit-learn` / `shap`), Phase 4 runs cleanly on a free **Google Colab T4 GPU** (or Kaggle GPU) with zero Windows Security changes.
+
+- **Notebook:** [`notebooks/phase4_bert_mil_fusion.ipynb`](../notebooks/phase4_bert_mil_fusion.ipynb) — faithful implementation of Luo et al. (2026) Eqs. (3)–(7): frozen `ProsusAI/finbert` (toggleable to `roberta-base`) `[CLS]` (`768`-dim) + attention-based MIL (`attn_dim = 128`) + structured branch (`Linear(9 → 64) → ReLU`) + fusion head (`Linear(832 → 128) → ReLU → Linear(128 → 1)`), `AdamW(lr=2e-3)`, `20` epochs, `BCEWithLogitsLoss(pos_weight=n_neg/n_pos)`. Compares `Logit`, `CatBoost`, `BERT+MIL`, and `BERT+MIL+MLP` across 5-seed random 80/20, 5-seed canonical-ISIN grouped 80/20, and chronological `2020-01+`, exporting `phase4_results.json`, `phase4_comparison.png`, and `attention_examples.csv`.
+- **Bundle exporter:** [`scripts/export_phase4_bundle.py`](../scripts/export_phase4_bundle.py) (`--zip` produces `data/derived/phase4_bundle/expanded-v1.zip`, `463,879` bytes, gitignored, SHA-256 verified inside the notebook: `1,878` matched firm–months, `1,585` with text = `84.4%`, `6,113` deduplicated non-periodic announcements, max bag size = `24`).
+- **Quickstart:**
+  1. Open `notebooks/phase4_bert_mil_fusion.ipynb` in Google Colab (Runtime → Change runtime type → **T4 GPU**), run all cells, and upload `data/derived/phase4_bundle/expanded-v1.zip` when prompted.
+  2. Download `phase4_results.json`, `phase4_comparison.png`, and `attention_examples.csv` into `runs/india-phase4-finbert-01/` and record metrics in Section 5A.
+- **Text-depth caveat:** Phase 4a uses cached NSE/BSE announcement summary text (`attchmntText` / `HEADLINE`, median `163` chars); an optional Phase 4b can run `fetch_announcements.py --download-attachments` for full PDF body extraction using the exact same exporter and notebook.
+
+---
+
+## 9. Extended 17-Stock India Cohort (`expanded-v2`, `2015-07` → `2023-03`, Completed 2026-12-23)
+
+Extended NSE Bhavcopy, `ind_close_all`, and Shareholding Pattern downloads through **`2023-03-31`** (`+966` files; `3,318,568` daily bars, `1,912` index dates, `58,738` shareholding rows, `115,307` announcements, `7,378` cached XBRL filings), plus `2021-05`–`2023-03` announcements (`151/151`, `0` empty, `0` failed) and XBRL delta (`2,607/2,628`). Mapped NSE-only `MOKSH` (`Consumer Discretionary`) and `AKASH` (`Industrials`) in [`scripts/enrich_india_metadata.py`](../scripts/enrich_india_metadata.py).
+
+**Outputs:** `data/derived/panel_monthly/expanded-v2/` (`gitignored`), `runs/india-expanded-v2-baseline-01/` (`results.json`, `catboost_shap_importance.png`, `manifest.json`), and `data/derived/phase4_bundle/expanded-v2.zip` (**`576,930` bytes**, `8,109` deduplicated non-periodic announcements, **`2,009/2,340` = `85.9%`** firm–months with text, median `157` chars).
+
+- **1:5 matched panel (`panel_matched.csv`):** **`2,340` rows** (`390` positives + `1,950` controls across **`452` canonical ISINs** / `463` historical symbols, `0` unmatched, `0` under-matched) — **`80%` of Luo et al.'s `2,943`-row Chinese dataset**.
+- **New/extended positives vs. `expanded-v1`:** `MOKSH` (`11`), `AKASH` (`9`), `ROHLTD` (`1 → 12`), `ONELIFECAP` (`37 → 60`), `RAJESHEXPO` (`13 → 36`).
+- **Balance & provenance:** `log_market_cap` SMD = **`0.0042`** (`22.4640` vs. `22.4545`); `market_cap` SMD = **`0.0206`**; **`2,310/2,340` (`98.7%`)** XBRL-anchored share counts (`1,482` `xbrl_pit` + `826` `xbrl_pit_backadjusted` + `2` `xbrl_pit_adj`; `23` `mcap_2024_backadjusted`; `7` `mcap_2026_backadjusted`); float from `shareholding_public_val` on **`2,207/2,340` (`94.3%`)**.
+
+| Experiment (`expanded-v2`, 9 feats unless noted) | Model | AUC | PR-AUC (AP) | Recall@10% | Recall@20% | Notes |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| Random 80/20 (5-seed, all 9) | Logit | 0.7285 ± 0.0328 | 0.3341 ± 0.0381 | 0.2179 ± 0.0157 | 0.4487 ± 0.0435 | `99.7%` ISIN overlap |
+| Random 80/20 (5-seed, all 9) | CatBoost | 0.7949 ± 0.0296 | 0.4559 ± 0.0446 | 0.2974 ± 0.0319 | 0.4974 ± 0.0597 | `99.7%` ISIN overlap |
+| Random 80/20 (5-seed, trading 6) | Logit / CatBoost | 0.7290 / 0.7971 | 0.3270 / 0.4569 | 0.2154 / 0.2923 | 0.4359 / 0.4897 | Trading-only |
+| Random 80/20 (5-seed, no `CAR`, 8) | Logit / CatBoost | 0.6387 / 0.6863 | 0.2932 / 0.3424 | 0.2282 / 0.2256 | 0.3641 / 0.3846 | CatBoost PR-AUC **`−24.9%`** |
+| **Grouped-by-ISIN (5-seed, all 9)** | **Logit** | **0.7338 ± 0.1279** | **0.3623 ± 0.1381** | **0.3124 ± 0.2473** | **0.4627 ± 0.2758** | **`0%` issuer overlap** |
+| **Grouped-by-ISIN (5-seed, all 9)** | **CatBoost** | **0.6510 ± 0.1690** | **0.2690 ± 0.1246** | **0.2267 ± 0.1871** | **0.3730 ± 0.2426** | **`−0.083` AUC below Logit** |
+| Chronological (`2021-01+`, 552 / 92 pos) | Logit / CatBoost | 0.6531 / 0.6484 | 0.2077 / 0.2349 | 0.0326 / 0.0978 | 0.2283 / 0.2500 | `4/7` test ISINs in train |
+
+- **SHAP shares (`expanded-v2` CatBoost):** **`0.2193` Announcement / `0.7807` Market trading** (`CAR` `0.8219`, `TR` `0.4247`, `Vol` `0.3407`, `Tra/Cir_Market_Cap` `0.3193`, `ann_sent` `0.2315`, `ann_cnt` `0.1847`, `ann_fog` `0.1584`, `MCCR` `0.0820`, `Mretwd` `0.0570`).
+- **Consistent 3-dataset finding:** Across China S1 (`n = 2,943`), India `expanded-v1` (`n = 1,878`), and India `expanded-v2` (`n = 2,340`), **`CatBoost` beats `Logit` on random firm–month splits (`+0.053` to `+0.107` AUC), yet falls below `Logit` once issuer overlap is removed** (`−0.008`, `−0.068`, and `−0.083` AUC) — and also dips slightly below `Logit` on both forward chronological India splits (`2020-01+` and `2021-01+`).
