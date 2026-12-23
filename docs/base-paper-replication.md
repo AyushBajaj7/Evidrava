@@ -99,7 +99,8 @@ Reproduction output: `runs/luo2026-s1-repro-01/` (`results.json`, `catboost_shap
 | **India Expanded (`expanded-v1`, 9 feats, 15 pos ISINs)** | **CatBoost (num, 5-seed random)** | **0.8241 ± 0.0218** | **0.5044 ± 0.0564** | **0.3524 ± 0.0455** | **0.6095 ± 0.0509** | `100.0%` same-ISIN overlap |
 | **India Expanded v2 (`expanded-v2`, 9 feats, 17 pos ISINs)** | **Logit (num, 5-seed random)** | **0.7285 ± 0.0328** | **0.3341 ± 0.0381** | **0.2179 ± 0.0157** | **0.4487 ± 0.0435** | `99.7%` same-ISIN overlap |
 | **India Expanded v2 (`expanded-v2`, 9 feats, 17 pos ISINs)** | **CatBoost (num, 5-seed random)** | **0.7949 ± 0.0296** | **0.4559 ± 0.0446** | **0.2974 ± 0.0319** | **0.4974 ± 0.0597** | `99.7%` same-ISIN overlap |
-| India (Phase 4 — pending) | BERT+MIL / Fusion (Colab/Kaggle) | — | — | — | — | `expanded-v2.zip` ready |
+| **India Expanded v2 (Colab T4, `ProsusAI/finbert`)** | **BERT+MIL (text-only, random)** | **0.6331 ± 0.0499** | **0.2735 ± 0.0577** | **0.1897 ± 0.0378** | **0.3359 ± 0.0604** | Drops to **`0.5122`** grouped! |
+| **India Expanded v2 (Colab T4, `ProsusAI/finbert`)** | **BERT+MIL+MLP (fusion, random)** | **0.7617 ± 0.0537** | **0.4168 ± 0.0490** | **0.2923 ± 0.0378** | **0.4872 ± 0.0647** | Chrono `2021-01+`: **`0.6553`** |
 
 ### B. Table 8 — Chronological Split (`2015–2020` train: 2,502 / 416 pos; `2021` val: 271 / 47 pos; `2022–2023` test: 170 / 33 pos)
 
@@ -240,3 +241,36 @@ Extended NSE Bhavcopy, `ind_close_all`, and Shareholding Pattern downloads throu
 
 - **SHAP shares (`expanded-v2` CatBoost):** **`0.2193` Announcement / `0.7807` Market trading** (`CAR` `0.8219`, `TR` `0.4247`, `Vol` `0.3407`, `Tra/Cir_Market_Cap` `0.3193`, `ann_sent` `0.2315`, `ann_cnt` `0.1847`, `ann_fog` `0.1584`, `MCCR` `0.0820`, `Mretwd` `0.0570`).
 - **Consistent 3-dataset finding:** Across China S1 (`n = 2,943`), India `expanded-v1` (`n = 1,878`), and India `expanded-v2` (`n = 2,340`), **`CatBoost` beats `Logit` on random firm–month splits (`+0.053` to `+0.107` AUC), yet falls below `Logit` once issuer overlap is removed** (`−0.008`, `−0.068`, and `−0.083` AUC) — and also dips slightly below `Logit` on both forward chronological India splits (`2020-01+` and `2021-01+`).
+
+---
+
+## 10. Phase 4 Completed Results (`ProsusAI/finbert`, Colab T4 GPU, 2026-12-23)
+
+Full explained report, per-fold breakdown, embedded comparison chart, and attention audit: [`docs/phase4-results-explained.md`](phase4-results-explained.md).
+
+**Run folder:** `runs/india-phase4-finbert-01/` (`phase4_results.json`, `phase4_comparison.png`, `attention_examples.csv`, `expanded-v2.zip`, `manifest.json`). Executed cleanly on Google Colab T4 (`cuda`) with `ProsusAI/finbert` (frozen `[CLS]`, `8,109` announcements across `2,009/2,340` non-empty firm–month bags). All four models were evaluated on identical splits using `scikit-learn` + `catboost` + `torch`.
+
+| Split (Issuer Overlap) | Model | AUC | PR-AUC (AP) | Recall@10% | Recall@20% |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| **Random 80/20** (`100.0%`, Table 3 parity) | Logit (num) | 0.7598 ± 0.0353 | 0.3731 ± 0.0567 | 0.2513 ± 0.0421 | 0.4692 ± 0.0592 |
+| **Random 80/20** (`100.0%`, Table 3 parity) | CatBoost (num) | **0.8085 ± 0.0391** | **0.4790 ± 0.0805** | **0.3436 ± 0.0554** | **0.5385 ± 0.0893** |
+| **Random 80/20** (`100.0%`, Table 3 parity) | BERT+MIL (text) | 0.6331 ± 0.0499 | 0.2735 ± 0.0577 | 0.1897 ± 0.0378 | 0.3359 ± 0.0604 |
+| **Random 80/20** (`100.0%`, Table 3 parity) | BERT+MIL+MLP (fusion) | 0.7617 ± 0.0537 | 0.4168 ± 0.0490 | 0.2923 ± 0.0378 | 0.4872 ± 0.0647 |
+| **Grouped-by-ISIN** (`0.0%` overlap) | **Logit (num)** | **0.7336 ± 0.1281** | **0.3617 ± 0.1380** | **0.3124 ± 0.2473** | **0.4650 ± 0.2749** |
+| **Grouped-by-ISIN** (`0.0%` overlap) | CatBoost (num) | 0.6510 ± 0.1690 | 0.2690 ± 0.1246 | 0.2267 ± 0.1871 | 0.3730 ± 0.2426 |
+| **Grouped-by-ISIN** (`0.0%` overlap) | BERT+MIL (text) | **0.5122 ± 0.0456** | **0.1710 ± 0.0926** | 0.1353 ± 0.0435 | 0.2312 ± 0.0933 |
+| **Grouped-by-ISIN** (`0.0%` overlap) | BERT+MIL+MLP (fusion) | 0.6519 ± 0.1117 | 0.2860 ± 0.1059 | 0.2344 ± 0.1538 | 0.3634 ± 0.1761 |
+| **Chronological `2021-01+`** (`65.2%` overlap) | Logit (num) | 0.6531 | 0.2077 | 0.0326 | 0.2283 |
+| **Chronological `2021-01+`** (`65.2%` overlap) | CatBoost (num) | 0.6484 | 0.2349 | 0.0978 | 0.2500 |
+| **Chronological `2021-01+`** (`65.2%` overlap) | BERT+MIL (text) | 0.6231 | 0.2393 | 0.1413 | 0.2500 |
+| **Chronological `2021-01+`** (`65.2%` overlap) | **BERT+MIL+MLP (fusion)** | **0.6553** | **0.2562** | **0.1739** | **0.3261** |
+
+### Key Scientific Takeaways (Completing the Base-Paper Replication)
+1. **Simple `Logit` wins every metric under zero-overlap issuer evaluation (`0.0%` overlap):** `Logit` achieves `0.7336` AUC / `0.3617` PR-AUC / `0.3124` R@10% / `0.4650` R@20%, beating `CatBoost` (`0.6510`), `BERT+MIL+MLP` (`0.6519`), and `BERT+MIL` (`0.5122`).
+2. **Text-only `BERT+MIL` collapses to chance on unseen issuers:** Random-split `0.6331` AUC (`0.2735` PR-AUC) drops to **`0.5122` AUC / `0.1710` PR-AUC** (vs. `0.1667` class base rate) under `0%` issuer overlap — consistent with summary-text boilerplate and company-name memorization.
+3. **Fusion wins on the overlapping-issuer chronological split (`2021-01+`, `65.2%` overlap):** `BERT+MIL+MLP` achieves the highest AUC (`0.6553`), PR-AUC (`0.2562`), R@10% (`0.1739`, >5× `Logit`'s `0.0326`), and R@20% (`0.3261`).
+4. **Qualitative attention audit (`attention_examples.csv`, `78` test-positive firm–months):**
+   - *Genuine risk signals surfaced:* `ONELIFECAP 2021-11` (`p=0.7971, w=0.972`: `"Circulation of unsolicited messages"`), `ONELIFECAP 2022-07` (`p=0.7009, w=0.795`: MD resignation), `ONELIFECAP 2021-08` (`p=0.5544, w=0.995`: auditor change), `RAJESHEXPO 2022-12` (`p=0.6038, w=1.000`: MD resignation), `MOKSH 2022-01` (`p=0.6787`: price movement), `AKASH 2022-07` (`p=0.7098`: price movement), `RAJESHEXPO 2022-01` (`p=0.4736`: spurt in volume).
+   - *Two concrete targets for Phase 5 novelty experiments:* (a) **Boilerplate / entity-name leakage** (every summary starts with `"<Company Name> has informed..."`; routine `Trading Window` closures dominate `22/78` top-attended slots); (b) **Ex-post exchange-query contamination** (`Price movement` / `Spurt in Volume` / `unsolicited messages` filings react *after* abnormal trading, motivating a strict point-in-time ablation).
+
+> **Milestone status:** Phases 0–4 of the **faithful Luo et al. (2026) baseline replication** are now **complete** across China S1 (`n = 2,943`) and India `expanded-v2` (`n = 2,340`, all 4 model families). Evidrava's core protocol remains `DRAFT` and research decision remains `NOT_EVALUATED`.
