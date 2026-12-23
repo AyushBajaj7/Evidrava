@@ -5,6 +5,10 @@ __pycache__/
 runs/
 data/raw/
 data/derived/
+data/external/
+*.pt
+*.pth
+*.parquet
 node_modules/
 references/incoming/**/registry_tests/_work/
 references/incoming/**/_work/
@@ -15,3 +19,6 @@ build/
 dist/
 private-research/
 .playwright-mcp/
+archive/old-releases/
+archive/old-build/
+archive/playwright-logs/

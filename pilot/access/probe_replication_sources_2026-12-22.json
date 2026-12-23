@@ -1,0 +1,714 @@
+{
+  "created_at_utc": "2026-12-22T17:31:10.582947+00:00",
+  "purpose": "Phase 0 free-data depth probe for Luo et al. (2026) India replication",
+  "request_policy": "Sequential GET, no retries, no cookie/anti-bot bypass, metadata retained only",
+  "probes": [
+    {
+      "group": "nse_indices",
+      "name": "ind_close_all_2015-01-02",
+      "url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_02012015.csv",
+      "started_at_utc": "2026-12-22T17:30:29.135602+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "text/csv",
+      "truncated": false,
+      "bytes": 4272,
+      "sha256": "64876d62fe8a0b2467f71bf51d65cb85e53b5ec66b2ff4e0c12f266ee7a97313",
+      "record_count": 47,
+      "headers": [
+        "Index Name",
+        "Index Date",
+        "Open Index Value",
+        "High Index Value",
+        "Low Index Value",
+        "Closing Index Value",
+        "Points Change",
+        "Change(%)",
+        "Volume",
+        "Turnover (Rs. Cr.)",
+        "P/E",
+        "P/B",
+        "Div Yield"
+      ],
+      "has_nifty50": false,
+      "has_nifty500": false,
+      "elapsed_seconds": 0.208
+    },
+    {
+      "group": "nse_indices",
+      "name": "ind_close_all_2020-01-02",
+      "url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_02012020.csv",
+      "started_at_utc": "2026-12-22T17:30:29.843969+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "text/csv",
+      "truncated": false,
+      "bytes": 7619,
+      "sha256": "4604d30b6bd6b0a1930251f0d6de718520fe48d84173ac4653e186dc433f9aab",
+      "record_count": 79,
+      "headers": [
+        "Index Name",
+        "Index Date",
+        "Open Index Value",
+        "High Index Value",
+        "Low Index Value",
+        "Closing Index Value",
+        "Points Change",
+        "Change(%)",
+        "Volume",
+        "Turnover (Rs. Cr.)",
+        "P/E",
+        "P/B",
+        "Div Yield"
+      ],
+      "has_nifty50": true,
+      "has_nifty500": true,
+      "elapsed_seconds": 0.078
+    },
+    {
+      "group": "nse_indices",
+      "name": "ind_close_all_2025-01-02",
+      "url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_02012025.csv",
+      "started_at_utc": "2026-12-22T17:30:30.422540+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "text/csv",
+      "truncated": false,
+      "bytes": 13789,
+      "sha256": "400362358d4f6d12ee1621219804e2bd1e21677c40b3d6ee290b50387060497f",
+      "record_count": 129,
+      "headers": [
+        "Index Name",
+        "Index Date",
+        "Open Index Value",
+        "High Index Value",
+        "Low Index Value",
+        "Closing Index Value",
+        "Points Change",
+        "Change(%)",
+        "Volume",
+        "Turnover (Rs. Cr.)",
+        "P/E",
+        "P/B",
+        "Div Yield"
+      ],
+      "has_nifty50": true,
+      "has_nifty500": true,
+      "elapsed_seconds": 0.067
+    },
+    {
+      "group": "nse_master",
+      "name": "EQUITY_L",
+      "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "started_at_utc": "2026-12-22T17:30:30.990353+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "text/csv",
+      "truncated": false,
+      "bytes": 187681,
+      "sha256": "ed614e375681d2d9a1d99140bdea45620773e3ba750e0928e7fb8eed75272583",
+      "record_count": 2657,
+      "headers": [
+        "SYMBOL",
+        "NAME OF COMPANY",
+        "SERIES",
+        "DATE OF LISTING",
+        "PAID UP VALUE",
+        "MARKET LOT",
+        "ISIN NUMBER",
+        "FACE VALUE"
+      ],
+      "elapsed_seconds": 0.518
+    },
+    {
+      "group": "nse_master",
+      "name": "ind_nifty500list",
+      "url": "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+      "started_at_utc": "2026-12-22T17:30:32.010717+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "text/csv",
+      "truncated": false,
+      "bytes": 32711,
+      "sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23",
+      "record_count": 500,
+      "headers": [
+        "Company Name",
+        "Industry",
+        "Symbol",
+        "Series",
+        "ISIN Code"
+      ],
+      "elapsed_seconds": 0.09
+    },
+    {
+      "group": "nse_mcap",
+      "name": "mcap_2020-01-02",
+      "url": "https://nsearchives.nseindia.com/archives/equities/mcap/mcap02012020.csv",
+      "started_at_utc": "2026-12-22T17:30:32.601414+00:00",
+      "http_status": 404,
+      "result": "HTTP_ERROR",
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_seconds": 0.112
+    },
+    {
+      "group": "nse_mcap",
+      "name": "pr_2020-01-02_zip",
+      "url": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR020120.zip",
+      "started_at_utc": "2026-12-22T17:30:33.214147+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/zip",
+      "truncated": false,
+      "bytes": 308711,
+      "sha256": "b762bb9ea14e1e9dc8dfac771d62134cada6a0772f4168709175601af76078df",
+      "zip_members": [
+        [
+          "An020120.txt",
+          956838
+        ],
+        [
+          "Bc020120.csv",
+          9925
+        ],
+        [
+          "bh020120.csv",
+          14415
+        ],
+        [
+          "Bm020120.txt",
+          3566
+        ],
+        [
+          "corpbond020120.csv",
+          28880
+        ],
+        [
+          "etf020120.csv",
+          13221
+        ],
+        [
+          "Gl020120.csv",
+          8975
+        ],
+        [
+          "HL020120.csv",
+          1950
+        ],
+        [
+          "Pd020120.csv",
+          352736
+        ],
+        [
+          "Pr020120.csv",
+          330068
+        ],
+        [
+          "Readme.txt",
+          2008
+        ],
+        [
+          "sme020120.csv",
+          11553
+        ],
+        [
+          "Tt020120.csv",
+          2233
+        ]
+      ],
+      "elapsed_seconds": 0.246
+    },
+    {
+      "group": "nse_mcap",
+      "name": "pr_2025-01-02_zip",
+      "url": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR020125.zip",
+      "started_at_utc": "2026-12-22T17:30:33.960381+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/zip",
+      "truncated": false,
+      "bytes": 482246,
+      "sha256": "5ce64448ef8dbf243dd8b1054bdada7edc1e73166c5da507fd22a0afb5496603",
+      "zip_members": [
+        [
+          "Bc020125.csv",
+          6944
+        ],
+        [
+          "bh020125.csv",
+          7554
+        ],
+        [
+          "Bm020125.txt",
+          3940
+        ],
+        [
+          "corpbond020125.csv",
+          24757
+        ],
+        [
+          "etf020125.csv",
+          43820
+        ],
+        [
+          "Gl020125.csv",
+          7824
+        ],
+        [
+          "HL020125.csv",
+          5504
+        ],
+        [
+          "MCAP02012025.csv",
+          383192
+        ],
+        [
+          "Pd020125.csv",
+          536152
+        ],
+        [
+          "Pr020125.csv",
+          502239
+        ],
+        [
+          "Readme.txt",
+          2825
+        ],
+        [
+          "sme020125.csv",
+          65390
+        ],
+        [
+          "Tt020125.csv",
+          2232
+        ],
+        [
+          "PE_020125.csv",
+          36694
+        ],
+        [
+          "An020125.txt",
+          183568
+        ]
+      ],
+      "elapsed_seconds": 0.273
+    },
+    {
+      "group": "nse_announcements",
+      "name": "ann_2015-01",
+      "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=01-01-2015&to_date=05-01-2015",
+      "started_at_utc": "2026-12-22T17:30:34.734919+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 292747,
+      "sha256": "ccfadbe4d26cfbf808b5e0a03aff69b3fe27369d6e0acb34638fe73f7e14c728",
+      "record_count": 319,
+      "sample_keys": [
+        "an_dt",
+        "attFilePath",
+        "attFileSize",
+        "attchmntFile",
+        "attchmntText",
+        "bflag",
+        "csvName",
+        "desc",
+        "difference",
+        "dt",
+        "exchdisstime",
+        "fileSize",
+        "hasXbrl",
+        "nasUploadFlag",
+        "objUploadFlag",
+        "old_new",
+        "orgid",
+        "seq_id",
+        "smIndustry",
+        "sm_isin",
+        "sm_name",
+        "sort_date",
+        "symbol",
+        "voiceSummary",
+        "voiceUrl"
+      ],
+      "sample_dates": [
+        {
+          "an_dt": "05-Jan-2015 21:03:00",
+          "dt": "05012015210300",
+          "sort_date": "2015-01-05 21:03:00"
+        },
+        {
+          "an_dt": "05-Jan-2015 20:26:00",
+          "dt": "05012015202600",
+          "sort_date": "2015-01-05 20:26:00"
+        }
+      ],
+      "elapsed_seconds": 1.774
+    },
+    {
+      "group": "nse_announcements",
+      "name": "ann_2020-01",
+      "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=01-01-2020&to_date=05-01-2020",
+      "started_at_utc": "2026-12-22T17:30:37.010113+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 570354,
+      "sha256": "ff435a0b458713b0ad58b59a1150ca722910f7079683a22345f2ee7cb915097a",
+      "record_count": 690,
+      "sample_keys": [
+        "an_dt",
+        "attFilePath",
+        "attFileSize",
+        "attchmntFile",
+        "attchmntText",
+        "bflag",
+        "csvName",
+        "desc",
+        "difference",
+        "dt",
+        "exchdisstime",
+        "fileSize",
+        "hasXbrl",
+        "nasUploadFlag",
+        "objUploadFlag",
+        "old_new",
+        "orgid",
+        "seq_id",
+        "smIndustry",
+        "sm_isin",
+        "sm_name",
+        "sort_date",
+        "symbol",
+        "voiceSummary",
+        "voiceUrl"
+      ],
+      "sample_dates": [
+        {
+          "an_dt": "05-Jan-2020 16:56:00",
+          "dt": "05012020165600",
+          "sort_date": "2020-01-05 16:56:00"
+        },
+        {
+          "an_dt": "05-Jan-2020 15:13:00",
+          "dt": "05012020151300",
+          "sort_date": "2020-01-05 15:13:00"
+        }
+      ],
+      "elapsed_seconds": 1.626
+    },
+    {
+      "group": "nse_announcements",
+      "name": "ann_2024-01",
+      "url": "https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=01-01-2024&to_date=05-01-2024",
+      "started_at_utc": "2026-12-22T17:30:39.137526+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 1620812,
+      "sha256": "4cfee506fbf13d5c0b2eb6d491c89477b69de3db386762fcc687ab688fbd5703",
+      "record_count": 2038,
+      "sample_keys": [
+        "an_dt",
+        "attFilePath",
+        "attFileSize",
+        "attchmntFile",
+        "attchmntText",
+        "bflag",
+        "csvName",
+        "desc",
+        "difference",
+        "dt",
+        "exchdisstime",
+        "fileSize",
+        "hasXbrl",
+        "nasUploadFlag",
+        "objUploadFlag",
+        "old_new",
+        "orgid",
+        "seq_id",
+        "smIndustry",
+        "sm_isin",
+        "sm_name",
+        "sort_date",
+        "symbol",
+        "voiceSummary",
+        "voiceUrl"
+      ],
+      "sample_dates": [
+        {
+          "an_dt": "05-Jan-2024 22:37:08",
+          "dt": "05012024223708",
+          "sort_date": "2024-01-05 22:37:08"
+        },
+        {
+          "an_dt": "05-Jan-2024 22:21:24",
+          "dt": "05012024222124",
+          "sort_date": "2024-01-05 22:21:24"
+        }
+      ],
+      "elapsed_seconds": 8.792
+    },
+    {
+      "group": "nse_shareholding",
+      "name": "shp_2020",
+      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&from_date=01-01-2020&to_date=31-03-2020",
+      "started_at_utc": "2026-12-22T17:30:48.433426+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 1467980,
+      "sha256": "8c82d2a55008bd86f154ae3a844978a7bf6e724c94f17c2e18492add7af7bdf1",
+      "record_count": 1753,
+      "sample_keys": [
+        "broadcastDate",
+        "cgTimeStamp",
+        "countString",
+        "date",
+        "desc",
+        "employeeTrusts",
+        "format",
+        "index",
+        "industry",
+        "isin",
+        "name",
+        "newColumn",
+        "pr_and_prgrp",
+        "promoterDematNotes",
+        "publicShareholdingNotes",
+        "public_val",
+        "recordId",
+        "remarksWeb",
+        "revisedData",
+        "revisedDate",
+        "revisedRemark",
+        "revisedStatus",
+        "revisionDate",
+        "revisionRemark",
+        "shareholdingPatternNotes",
+        "submissionDate",
+        "symbol",
+        "systemDate",
+        "timeDifference",
+        "typeOfSubmission",
+        "underlyingDrs",
+        "xbrl",
+        "xbrlFileSize"
+      ],
+      "sample_dates": [
+        {
+          "broadcastDate": "31-MAR-2020 16:10:02",
+          "date": "26-MAR-2020",
+          "revisedDate": null,
+          "revisionDate": null,
+          "submissionDate": "31-MAR-2020",
+          "systemDate": null
+        },
+        {
+          "broadcastDate": "30-MAR-2020 15:10:01",
+          "date": "24-MAR-2020",
+          "revisedDate": null,
+          "revisionDate": null,
+          "submissionDate": "30-MAR-2020",
+          "systemDate": null
+        }
+      ],
+      "elapsed_seconds": 1.033
+    },
+    {
+      "group": "nse_shareholding",
+      "name": "shp_2024",
+      "url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&from_date=01-01-2024&to_date=31-03-2024",
+      "started_at_utc": "2026-12-22T17:30:49.969398+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 1974666,
+      "sha256": "62cf38ef0f87c472d3013417d63a0c32267f4141d9abfeed91092d861783e181",
+      "record_count": 2202,
+      "sample_keys": [
+        "broadcastDate",
+        "cgTimeStamp",
+        "countString",
+        "date",
+        "desc",
+        "employeeTrusts",
+        "format",
+        "index",
+        "industry",
+        "isin",
+        "name",
+        "newColumn",
+        "pr_and_prgrp",
+        "promoterDematNotes",
+        "publicShareholdingNotes",
+        "public_val",
+        "recordId",
+        "remarksWeb",
+        "revisedData",
+        "revisedDate",
+        "revisedRemark",
+        "revisedStatus",
+        "revisionDate",
+        "revisionRemark",
+        "shareholdingPatternNotes",
+        "submissionDate",
+        "symbol",
+        "systemDate",
+        "timeDifference",
+        "typeOfSubmission",
+        "underlyingDrs",
+        "xbrl",
+        "xbrlFileSize"
+      ],
+      "sample_dates": [
+        {
+          "broadcastDate": "30-MAR-2024 13:18:37",
+          "date": "27-MAR-2024",
+          "revisedDate": null,
+          "revisionDate": null,
+          "submissionDate": "30-MAR-2024",
+          "systemDate": "30-MAR-2024 13:20:05"
+        },
+        {
+          "broadcastDate": "30-MAR-2024 16:38:50",
+          "date": "22-MAR-2024",
+          "revisedDate": null,
+          "revisionDate": null,
+          "submissionDate": "30-MAR-2024",
+          "systemDate": "30-MAR-2024 16:40:04"
+        }
+      ],
+      "elapsed_seconds": 1.39
+    },
+    {
+      "group": "nse_corp_actions",
+      "name": "ca_2015-01",
+      "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2015&to_date=15-01-2015",
+      "started_at_utc": "2026-12-22T17:30:51.860956+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 2201,
+      "sha256": "0b6d24cd6409afe129e151dfa8dce6640725dffb36ccb0bbb94270e6afdb15f7",
+      "record_count": 7,
+      "sample_keys": [
+        "bcEndDate",
+        "bcStartDate",
+        "caBroadcastDate",
+        "comp",
+        "exDate",
+        "faceVal",
+        "ind",
+        "isin",
+        "ndEndDate",
+        "ndStartDate",
+        "recDate",
+        "series",
+        "subject",
+        "symbol"
+      ],
+      "sample_dates": [
+        {
+          "bcEndDate": "-",
+          "bcStartDate": "-",
+          "caBroadcastDate": null,
+          "exDate": "05-Jan-2015",
+          "ndEndDate": "-",
+          "ndStartDate": "-",
+          "recDate": "06-Jan-2015"
+        },
+        {
+          "bcEndDate": "-",
+          "bcStartDate": "-",
+          "caBroadcastDate": null,
+          "exDate": "05-Jan-2015",
+          "ndEndDate": "-",
+          "ndStartDate": "-",
+          "recDate": "06-Jan-2015"
+        }
+      ],
+      "elapsed_seconds": 0.293
+    },
+    {
+      "group": "nse_corp_actions",
+      "name": "ca_2020-01",
+      "url": "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=01-01-2020&to_date=15-01-2020",
+      "started_at_utc": "2026-12-22T17:30:52.655021+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 2325,
+      "sha256": "bbb86817d9ce23b999a976fc80221fbd47144641394bd0cb36d0d471fe2dd900",
+      "record_count": 8,
+      "sample_keys": [
+        "bcEndDate",
+        "bcStartDate",
+        "caBroadcastDate",
+        "comp",
+        "exDate",
+        "faceVal",
+        "ind",
+        "isin",
+        "ndEndDate",
+        "ndStartDate",
+        "recDate",
+        "series",
+        "subject",
+        "symbol"
+      ],
+      "sample_dates": [
+        {
+          "bcEndDate": "-",
+          "bcStartDate": "-",
+          "caBroadcastDate": null,
+          "exDate": "06-Jan-2020",
+          "ndEndDate": "-",
+          "ndStartDate": "-",
+          "recDate": "07-Jan-2020"
+        },
+        {
+          "bcEndDate": "-",
+          "bcStartDate": "-",
+          "caBroadcastDate": null,
+          "exDate": "07-Jan-2020",
+          "ndEndDate": "-",
+          "ndStartDate": "-",
+          "recDate": "08-Jan-2020"
+        }
+      ],
+      "elapsed_seconds": 0.403
+    },
+    {
+      "group": "bse_announcements",
+      "name": "bse_ann_2020-01",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=20200101&strScrip=&strSearch=P&strToDate=20200105&strType=C&subcategory=-1",
+      "started_at_utc": "2026-12-22T17:30:53.558843+00:00",
+      "http_status": 200,
+      "result": "OK",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "top_keys": [],
+      "elapsed_seconds": 0.414
+    },
+    {
+      "group": "gdelt_news",
+      "name": "gdelt_sample",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22Reliance%20Industries%22%20sourcecountry:IN&mode=ArtList&maxrecords=3&format=json&startdatetime=20240101000000&enddatetime=20240105235959",
+      "started_at_utc": "2026-12-22T17:30:54.473967+00:00",
+      "http_status": 429,
+      "result": "HTTP_ERROR",
+      "error": "HTTP Error 429: Too Many Requests",
+      "elapsed_seconds": 16.109
+    }
+  ]
+}

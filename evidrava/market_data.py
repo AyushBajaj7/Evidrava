@@ -7,7 +7,15 @@ from pathlib import Path
 import re
 
 MARKET_FIELDS = ["date", "isin", "symbol", "open", "high", "low", "close", "volume"]
-OPTIONAL_FIELDS = ["unadjusted_close", "value", "trades"]
+OPTIONAL_FIELDS = [
+    "unadjusted_close",
+    "value",
+    "trades",
+    "series",
+    "prev_close",
+    "shares_outstanding",
+    "market_cap",
+]
 ISIN_PATTERN = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

@@ -9,3 +9,5 @@ pilot/** -text
 fixtures/** -text
 references/** -text
 working/** -text
+archive/superseded-inputs/** -text
+archive/superseded-reports/** -text
