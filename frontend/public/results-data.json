@@ -1,0 +1,3628 @@
+{
+  "dataset": {
+    "firm_months": 2340,
+    "positive_months": 390,
+    "control_months": 1950,
+    "positive_companies": 17,
+    "total_companies": 452,
+    "announcements_total": 8109,
+    "announcements_clean_exante": 5436,
+    "boilerplate_removed": 2451,
+    "expost_queries_removed": 222,
+    "daily_bars": 3318568,
+    "window": "Jul 2015 \u2013 Mar 2023",
+    "xbrl_pct": 98.7,
+    "size_balance_smd": 0.0042
+  },
+  "splits": {
+    "random": {
+      "overlap_pct": 100.0,
+      "models": {
+        "Logit": {
+          "auc": 0.7598,
+          "auc_std": 0.0353,
+          "pr_auc": 0.3731,
+          "pr_auc_std": 0.0567,
+          "r10": 0.2513,
+          "r20": 0.4692
+        },
+        "CatBoost": {
+          "auc": 0.8085,
+          "auc_std": 0.0391,
+          "pr_auc": 0.479,
+          "pr_auc_std": 0.0805,
+          "r10": 0.3436,
+          "r20": 0.5385
+        },
+        "BERT+MIL": {
+          "auc": 0.6331,
+          "auc_std": 0.0499,
+          "pr_auc": 0.2735,
+          "pr_auc_std": 0.0577,
+          "r10": 0.1897,
+          "r20": 0.3359
+        },
+        "BERT+MIL+MLP": {
+          "auc": 0.7617,
+          "auc_std": 0.0537,
+          "pr_auc": 0.4168,
+          "pr_auc_std": 0.049,
+          "r10": 0.2923,
+          "r20": 0.4872
+        }
+      }
+    },
+    "grouped": {
+      "overlap_pct": 0.0,
+      "models": {
+        "Logit": {
+          "auc": 0.7336,
+          "auc_std": 0.1281,
+          "pr_auc": 0.3617,
+          "pr_auc_std": 0.138,
+          "r10": 0.3124,
+          "r20": 0.465
+        },
+        "CatBoost": {
+          "auc": 0.651,
+          "auc_std": 0.169,
+          "pr_auc": 0.269,
+          "pr_auc_std": 0.1246,
+          "r10": 0.2267,
+          "r20": 0.373
+        },
+        "BERT+MIL": {
+          "auc": 0.5122,
+          "auc_std": 0.0456,
+          "pr_auc": 0.171,
+          "pr_auc_std": 0.0926,
+          "r10": 0.1353,
+          "r20": 0.2312
+        },
+        "BERT+MIL+MLP": {
+          "auc": 0.6519,
+          "auc_std": 0.1117,
+          "pr_auc": 0.286,
+          "pr_auc_std": 0.1059,
+          "r10": 0.2344,
+          "r20": 0.3634
+        }
+      }
+    },
+    "chrono": {
+      "overlap_pct": 65.2,
+      "models": {
+        "Logit": {
+          "auc": 0.6531,
+          "auc_std": 0.0,
+          "pr_auc": 0.2077,
+          "pr_auc_std": 0.0,
+          "r10": 0.0326,
+          "r20": 0.2283
+        },
+        "CatBoost": {
+          "auc": 0.6484,
+          "auc_std": 0.0,
+          "pr_auc": 0.2349,
+          "pr_auc_std": 0.0,
+          "r10": 0.0978,
+          "r20": 0.25
+        },
+        "BERT+MIL": {
+          "auc": 0.6231,
+          "auc_std": 0.0,
+          "pr_auc": 0.2393,
+          "pr_auc_std": 0.0,
+          "r10": 0.1413,
+          "r20": 0.25
+        },
+        "BERT+MIL+MLP": {
+          "auc": 0.6553,
+          "auc_std": 0.0,
+          "pr_auc": 0.2562,
+          "pr_auc_std": 0.0,
+          "r10": 0.1739,
+          "r20": 0.3261
+        }
+      }
+    }
+  },
+  "china": {
+    "n_rows": 2943,
+    "n_pos": 496,
+    "random_auc": {
+      "Logit": 0.6579,
+      "CatBoost": 0.7647,
+      "BERT+MIL": 0.8296,
+      "BERT+MIL+MLP": 0.8811
+    },
+    "grouped_auc": {
+      "Logit": 0.6495,
+      "CatBoost": 0.6418
+    }
+  },
+  "shap": [
+    {
+      "key": "CAR",
+      "label": "Cumulative abnormal return (CAR)",
+      "group": "Trading",
+      "value": 0.8219,
+      "pct_of_top": 100.0
+    },
+    {
+      "key": "TR",
+      "label": "Share turnover rate (TR)",
+      "group": "Trading",
+      "value": 0.4247,
+      "pct_of_top": 51.7
+    },
+    {
+      "key": "Vol",
+      "label": "6-month price volatility",
+      "group": "Trading",
+      "value": 0.3407,
+      "pct_of_top": 41.5
+    },
+    {
+      "key": "Tra/Cir_Market_Cap",
+      "label": "Trading value vs. public float",
+      "group": "Trading",
+      "value": 0.3193,
+      "pct_of_top": 38.8
+    },
+    {
+      "key": "ann_sent",
+      "label": "Announcement tone (pos/neg)",
+      "group": "Announcements",
+      "value": 0.2315,
+      "pct_of_top": 28.2
+    },
+    {
+      "key": "ann_cnt",
+      "label": "Number of announcements",
+      "group": "Announcements",
+      "value": 0.1847,
+      "pct_of_top": 22.5
+    },
+    {
+      "key": "ann_fog",
+      "label": "Reading complexity (Fog index)",
+      "group": "Announcements",
+      "value": 0.1584,
+      "pct_of_top": 19.3
+    },
+    {
+      "key": "MCCR",
+      "label": "Market value % change",
+      "group": "Trading",
+      "value": 0.082,
+      "pct_of_top": 10.0
+    },
+    {
+      "key": "Mretwd",
+      "label": "Monthly stock return",
+      "group": "Trading",
+      "value": 0.057,
+      "pct_of_top": 6.9
+    }
+  ],
+  "shap_group_shares": {
+    "Announcement": 21.9,
+    "Market trading": 78.1
+  },
+  "india_signals": {
+    "is_be_bz_pos": 54,
+    "is_be_bz_ctrl": 169,
+    "series_downgrade_3m_pos": 40,
+    "series_downgrade_3m_ctrl": 119,
+    "float_delta_qoq_nonnull": 2124,
+    "gov_redflag_pos_sum": 38,
+    "gov_redflag_ctrl_sum": 233,
+    "exchange_query_pos_sum": 53,
+    "exchange_query_ctrl_sum": 169
+  },
+  "ablations": [
+    {
+      "key": "base_9",
+      "label": "Base model (Luo et al.)",
+      "note": "Original cumulative return score (unbounded CAR) + raw announcements.",
+      "grp_logit_auc": 0.7338,
+      "grp_logit_pr": 0.3623,
+      "grp_logit_r10": 0.3124,
+      "grp_cb_auc": 0.651,
+      "grp_cb_pr": 0.269,
+      "chrono_logit_auc": 0.6531,
+      "chrono_logit_pr": 0.2077,
+      "chrono_logit_r10": 0.0326,
+      "chrono_cb_auc": 0.6484,
+      "chrono_cb_pr": 0.2349,
+      "chrono_cb_r10": 0.0978
+    },
+    {
+      "key": "H1_car_6m",
+      "label": "6-month rolling return (CAR_6m)",
+      "note": "Replaces multi-year cumulative return with a fair 6-month window.",
+      "grp_logit_auc": 0.6916,
+      "grp_logit_pr": 0.3908,
+      "grp_logit_r10": 0.3303,
+      "grp_cb_auc": 0.6597,
+      "grp_cb_pr": 0.2991,
+      "chrono_logit_auc": 0.5974,
+      "chrono_logit_pr": 0.289,
+      "chrono_logit_r10": 0.2065,
+      "chrono_cb_auc": 0.6022,
+      "chrono_cb_pr": 0.2564,
+      "chrono_cb_r10": 0.1413
+    },
+    {
+      "key": "H1_car_12m",
+      "label": "12-month rolling return (CAR_12m)",
+      "note": "Replaces multi-year cumulative return with a 12-month window.",
+      "grp_logit_auc": 0.6888,
+      "grp_logit_pr": 0.3828,
+      "grp_logit_r10": 0.3237,
+      "grp_cb_auc": 0.6458,
+      "grp_cb_pr": 0.3068,
+      "chrono_logit_auc": 0.6402,
+      "chrono_logit_pr": 0.3033,
+      "chrono_logit_r10": 0.2174,
+      "chrono_cb_auc": 0.5846,
+      "chrono_cb_pr": 0.2571,
+      "chrono_cb_r10": 0.163
+    },
+    {
+      "key": "H1_no_car_8",
+      "label": "No cumulative return (8 features)",
+      "note": "Tests how much models rely on multi-month return buildup.",
+      "grp_logit_auc": 0.6362,
+      "grp_logit_pr": 0.2838,
+      "grp_logit_r10": 0.2313,
+      "grp_cb_auc": 0.6053,
+      "grp_cb_pr": 0.2246,
+      "chrono_logit_auc": 0.6218,
+      "chrono_logit_pr": 0.2558,
+      "chrono_logit_r10": 0.2065,
+      "chrono_cb_auc": 0.6245,
+      "chrono_cb_pr": 0.2612,
+      "chrono_cb_r10": 0.1413
+    },
+    {
+      "key": "H2_clean_text_car6m",
+      "label": "Remove routine boilerplate + CAR_6m",
+      "note": "Drops Trading Window, Reg 74(5), and newspaper copy noise.",
+      "grp_logit_auc": 0.6897,
+      "grp_logit_pr": 0.3933,
+      "grp_logit_r10": 0.3416,
+      "grp_cb_auc": 0.6414,
+      "grp_cb_pr": 0.2856,
+      "chrono_logit_auc": 0.5656,
+      "chrono_logit_pr": 0.2781,
+      "chrono_logit_r10": 0.1957,
+      "chrono_cb_auc": 0.557,
+      "chrono_cb_pr": 0.2421,
+      "chrono_cb_r10": 0.1739
+    },
+    {
+      "key": "H2_exante_text_car6m",
+      "label": "Strict early-warning only + CAR_6m",
+      "note": "Also removes exchange queries posted after a price spike.",
+      "grp_logit_auc": 0.6906,
+      "grp_logit_pr": 0.3919,
+      "grp_logit_r10": 0.3416,
+      "grp_cb_auc": 0.64,
+      "grp_cb_pr": 0.2984,
+      "chrono_logit_auc": 0.5671,
+      "chrono_logit_pr": 0.2788,
+      "chrono_logit_r10": 0.2065,
+      "chrono_cb_auc": 0.5485,
+      "chrono_cb_pr": 0.2334,
+      "chrono_cb_r10": 0.163
+    },
+    {
+      "key": "H3_exante_india_car6m",
+      "label": "+ India signals + CAR_6m",
+      "note": "Adds BE/BZ surveillance flags, downgrades, float drift, and governance counts.",
+      "grp_logit_auc": 0.6715,
+      "grp_logit_pr": 0.3644,
+      "grp_logit_r10": 0.3146,
+      "grp_cb_auc": 0.6144,
+      "grp_cb_pr": 0.2431,
+      "chrono_logit_auc": 0.5975,
+      "chrono_logit_pr": 0.2994,
+      "chrono_logit_r10": 0.2065,
+      "chrono_cb_auc": 0.5979,
+      "chrono_cb_pr": 0.2965,
+      "chrono_cb_r10": 0.25
+    },
+    {
+      "key": "H3_exante_india_unbounded_car",
+      "label": "+ India signals + Base CAR",
+      "note": "Combines India structural flags with original cumulative CAR.",
+      "grp_logit_auc": 0.7186,
+      "grp_logit_pr": 0.3487,
+      "grp_logit_r10": 0.2714,
+      "grp_cb_auc": 0.6144,
+      "grp_cb_pr": 0.2288,
+      "chrono_logit_auc": 0.6601,
+      "chrono_logit_pr": 0.2446,
+      "chrono_logit_r10": 0.1196,
+      "chrono_cb_auc": 0.6673,
+      "chrono_cb_pr": 0.2296,
+      "chrono_cb_r10": 0.0978
+    }
+  ],
+  "rigor": {
+    "n_splits": 50,
+    "china_random": {
+      "n_completed": 50,
+      "mean_test_pos_group_overlap": 0.9406,
+      "Logit": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.6903,
+          "std": 0.0217,
+          "median": 0.6917,
+          "p025": 0.647,
+          "p975": 0.7429,
+          "ci95_mean": [
+            0.6841,
+            0.6964
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.3641,
+          "std": 0.0313,
+          "median": 0.3603,
+          "p025": 0.3129,
+          "p975": 0.4326,
+          "ci95_mean": [
+            0.3552,
+            0.373
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.2651,
+          "std": 0.0302,
+          "median": 0.2626,
+          "p025": 0.2043,
+          "p975": 0.3131,
+          "ci95_mean": [
+            0.2565,
+            0.2736
+          ]
+        }
+      },
+      "CatBoost": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.7888,
+          "std": 0.0182,
+          "median": 0.7889,
+          "p025": 0.7597,
+          "p975": 0.8223,
+          "ci95_mean": [
+            0.7837,
+            0.794
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.5167,
+          "std": 0.0375,
+          "median": 0.5195,
+          "p025": 0.4549,
+          "p975": 0.595,
+          "ci95_mean": [
+            0.5061,
+            0.5274
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.3503,
+          "std": 0.0319,
+          "median": 0.3535,
+          "p025": 0.2874,
+          "p975": 0.4174,
+          "ci95_mean": [
+            0.3412,
+            0.3594
+          ]
+        }
+      },
+      "paired_AUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0986,
+        "sd_diff": 0.022,
+        "cb_win_rate": 1.0,
+        "naive_ci95": [
+          0.0923,
+          0.1048
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.0756,
+          0.1216
+        ],
+        "nadeau_bengio_t": 8.628,
+        "nadeau_bengio_p": 0.0
+      },
+      "paired_PRAUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.1526,
+        "sd_diff": 0.0372,
+        "cb_win_rate": 1.0,
+        "naive_ci95": [
+          0.142,
+          0.1632
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.1138,
+          0.1915
+        ],
+        "nadeau_bengio_t": 7.892,
+        "nadeau_bengio_p": 0.0
+      },
+      "paired_R10_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0853,
+        "sd_diff": 0.041,
+        "cb_win_rate": 0.98,
+        "naive_ci95": [
+          0.0736,
+          0.0969
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.0424,
+          0.1281
+        ],
+        "nadeau_bengio_t": 3.999,
+        "nadeau_bengio_p": 0.00021
+      }
+    },
+    "china_grouped": {
+      "n_completed": 50,
+      "mean_test_pos_group_overlap": 0.0,
+      "Logit": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.6514,
+          "std": 0.0965,
+          "median": 0.657,
+          "p025": 0.4971,
+          "p975": 0.7972,
+          "ci95_mean": [
+            0.624,
+            0.6788
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.3117,
+          "std": 0.1666,
+          "median": 0.2327,
+          "p025": 0.1121,
+          "p975": 0.5832,
+          "ci95_mean": [
+            0.2644,
+            0.3591
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.2091,
+          "std": 0.1186,
+          "median": 0.1744,
+          "p025": 0.056,
+          "p975": 0.4096,
+          "ci95_mean": [
+            0.1754,
+            0.2428
+          ]
+        }
+      },
+      "CatBoost": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.6635,
+          "std": 0.0717,
+          "median": 0.6682,
+          "p025": 0.5393,
+          "p975": 0.81,
+          "ci95_mean": [
+            0.6431,
+            0.6838
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.3144,
+          "std": 0.1362,
+          "median": 0.2629,
+          "p025": 0.1299,
+          "p975": 0.5727,
+          "ci95_mean": [
+            0.2757,
+            0.3531
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.221,
+          "std": 0.081,
+          "median": 0.2136,
+          "p025": 0.0925,
+          "p975": 0.3826,
+          "ci95_mean": [
+            0.1979,
+            0.244
+          ]
+        }
+      },
+      "paired_AUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0121,
+        "sd_diff": 0.0649,
+        "cb_win_rate": 0.64,
+        "naive_ci95": [
+          -0.0063,
+          0.0305
+        ],
+        "naive_p": 0.19369,
+        "nadeau_bengio_ci95": [
+          -0.0556,
+          0.0798
+        ],
+        "nadeau_bengio_t": 0.359,
+        "nadeau_bengio_p": 0.72138
+      },
+      "paired_PRAUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0027,
+        "sd_diff": 0.0767,
+        "cb_win_rate": 0.64,
+        "naive_ci95": [
+          -0.0191,
+          0.0245
+        ],
+        "naive_p": 0.80685,
+        "nadeau_bengio_ci95": [
+          -0.0774,
+          0.0828
+        ],
+        "nadeau_bengio_t": 0.067,
+        "nadeau_bengio_p": 0.94693
+      },
+      "paired_R10_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0118,
+        "sd_diff": 0.0694,
+        "cb_win_rate": 0.58,
+        "naive_ci95": [
+          -0.0079,
+          0.0315
+        ],
+        "naive_p": 0.23366,
+        "nadeau_bengio_ci95": [
+          -0.0606,
+          0.0842
+        ],
+        "nadeau_bengio_t": 0.328,
+        "nadeau_bengio_p": 0.74416
+      }
+    },
+    "india_random": {
+      "n_completed": 50,
+      "mean_test_pos_group_overlap": 0.9985,
+      "Logit": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.7432,
+          "std": 0.025,
+          "median": 0.7425,
+          "p025": 0.7,
+          "p975": 0.787,
+          "ci95_mean": [
+            0.7361,
+            0.7504
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.3529,
+          "std": 0.0352,
+          "median": 0.3512,
+          "p025": 0.299,
+          "p975": 0.4291,
+          "ci95_mean": [
+            0.3429,
+            0.3629
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.2354,
+          "std": 0.0366,
+          "median": 0.2308,
+          "p025": 0.1667,
+          "p975": 0.3176,
+          "ci95_mean": [
+            0.225,
+            0.2458
+          ]
+        }
+      },
+      "CatBoost": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.806,
+          "std": 0.0181,
+          "median": 0.8067,
+          "p025": 0.7721,
+          "p975": 0.8355,
+          "ci95_mean": [
+            0.8008,
+            0.8111
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.4794,
+          "std": 0.0465,
+          "median": 0.4805,
+          "p025": 0.3865,
+          "p975": 0.5718,
+          "ci95_mean": [
+            0.4661,
+            0.4926
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.3297,
+          "std": 0.0391,
+          "median": 0.3333,
+          "p025": 0.2365,
+          "p975": 0.3846,
+          "ci95_mean": [
+            0.3186,
+            0.3409
+          ]
+        }
+      },
+      "paired_AUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0627,
+        "sd_diff": 0.018,
+        "cb_win_rate": 1.0,
+        "naive_ci95": [
+          0.0576,
+          0.0678
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.0439,
+          0.0815
+        ],
+        "nadeau_bengio_t": 6.704,
+        "nadeau_bengio_p": 0.0
+      },
+      "paired_PRAUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.1264,
+        "sd_diff": 0.0409,
+        "cb_win_rate": 0.98,
+        "naive_ci95": [
+          0.1148,
+          0.1381
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.0837,
+          0.1692
+        ],
+        "nadeau_bengio_t": 5.944,
+        "nadeau_bengio_p": 0.0
+      },
+      "paired_R10_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": 0.0944,
+        "sd_diff": 0.0428,
+        "cb_win_rate": 1.0,
+        "naive_ci95": [
+          0.0822,
+          0.1065
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          0.0497,
+          0.139
+        ],
+        "nadeau_bengio_t": 4.245,
+        "nadeau_bengio_p": 0.0001
+      }
+    },
+    "india_grouped": {
+      "n_completed": 50,
+      "mean_test_pos_group_overlap": 0.0,
+      "Logit": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.6403,
+          "std": 0.1601,
+          "median": 0.6856,
+          "p025": 0.2847,
+          "p975": 0.8376,
+          "ci95_mean": [
+            0.5948,
+            0.6858
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.257,
+          "std": 0.139,
+          "median": 0.2593,
+          "p025": 0.0469,
+          "p975": 0.4864,
+          "ci95_mean": [
+            0.2175,
+            0.2965
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.1747,
+          "std": 0.1042,
+          "median": 0.1771,
+          "p025": 0.0,
+          "p975": 0.3633,
+          "ci95_mean": [
+            0.1451,
+            0.2043
+          ]
+        }
+      },
+      "CatBoost": {
+        "AUC": {
+          "n": 50,
+          "mean": 0.5426,
+          "std": 0.1304,
+          "median": 0.5693,
+          "p025": 0.2484,
+          "p975": 0.7279,
+          "ci95_mean": [
+            0.5056,
+            0.5796
+          ]
+        },
+        "PR-AUC": {
+          "n": 50,
+          "mean": 0.1897,
+          "std": 0.081,
+          "median": 0.185,
+          "p025": 0.0411,
+          "p975": 0.35,
+          "ci95_mean": [
+            0.1667,
+            0.2127
+          ]
+        },
+        "Recall@10%": {
+          "n": 50,
+          "mean": 0.1357,
+          "std": 0.084,
+          "median": 0.1216,
+          "p025": 0.0052,
+          "p975": 0.3648,
+          "ci95_mean": [
+            0.1118,
+            0.1595
+          ]
+        }
+      },
+      "paired_AUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": -0.0977,
+        "sd_diff": 0.0935,
+        "cb_win_rate": 0.2,
+        "naive_ci95": [
+          -0.1243,
+          -0.0711
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          -0.1953,
+          -0.0001
+        ],
+        "nadeau_bengio_t": -2.011,
+        "nadeau_bengio_p": 0.04982
+      },
+      "paired_PRAUC_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": -0.0673,
+        "sd_diff": 0.0785,
+        "cb_win_rate": 0.24,
+        "naive_ci95": [
+          -0.0896,
+          -0.045
+        ],
+        "naive_p": 0.0,
+        "nadeau_bengio_ci95": [
+          -0.1493,
+          0.0147
+        ],
+        "nadeau_bengio_t": -1.65,
+        "nadeau_bengio_p": 0.10532
+      },
+      "paired_R10_cb_minus_logit": {
+        "n_splits": 50,
+        "mean_diff_cb_minus_logit": -0.039,
+        "sd_diff": 0.0876,
+        "cb_win_rate": 0.24,
+        "naive_ci95": [
+          -0.0639,
+          -0.0141
+        ],
+        "naive_p": 0.0028,
+        "nadeau_bengio_ci95": [
+          -0.1305,
+          0.0525
+        ],
+        "nadeau_bengio_t": -0.857,
+        "nadeau_bengio_p": 0.39583
+      }
+    },
+    "label_counts": {
+      "expanded_v1": {
+        "n_rows": 1878,
+        "n_pos": 313,
+        "n_ctrl": 1565,
+        "counts_by_type": {
+          "info_financial_pfutp": 248,
+          "trade_based_pfutp": 65
+        },
+        "unique_isins_by_type": {
+          "info_financial_pfutp": 11,
+          "trade_based_pfutp": 4
+        }
+      },
+      "expanded_v2": {
+        "n_rows": 2340,
+        "n_pos": 390,
+        "n_ctrl": 1950,
+        "counts_by_type": {
+          "info_financial_pfutp": 305,
+          "trade_based_pfutp": 85
+        },
+        "unique_isins_by_type": {
+          "info_financial_pfutp": 11,
+          "trade_based_pfutp": 6
+        }
+      }
+    },
+    "lopo_all17": {
+      "n_rows": 2340,
+      "n_pos": 390,
+      "n_pos_isins": 17,
+      "Logit": {
+        "AUC": 0.6856,
+        "PR-AUC": 0.2756,
+        "PR-AUC-trap": 0.274,
+        "Recall@10%": 0.1872,
+        "Recall@20%": 0.3821
+      },
+      "CatBoost": {
+        "AUC": 0.5535,
+        "PR-AUC": 0.1893,
+        "PR-AUC-trap": 0.1879,
+        "Recall@10%": 0.1026,
+        "Recall@20%": 0.2256
+      }
+    },
+    "lopo_excl_indusindbk": {
+      "n_rows": 2339,
+      "n_pos": 389,
+      "Logit": {
+        "AUC": 0.6872,
+        "PR-AUC": 0.2759,
+        "PR-AUC-trap": 0.2743,
+        "Recall@10%": 0.1877,
+        "Recall@20%": 0.383
+      },
+      "CatBoost": {
+        "AUC": 0.5542,
+        "PR-AUC": 0.1892,
+        "PR-AUC-trap": 0.1879,
+        "Recall@10%": 0.1028,
+        "Recall@20%": 0.2262
+      }
+    },
+    "lopo_by_type": {
+      "trade_based_pfutp": {
+        "n_pos_isins": 6,
+        "n_pos_rows": 85,
+        "n_peer_ctrl_rows": 1225,
+        "vs_peer_controls": {
+          "Logit": {
+            "AUC": 0.633,
+            "PR-AUC": 0.0997,
+            "PR-AUC-trap": 0.097,
+            "Recall@10%": 0.1765,
+            "Recall@20%": 0.3882
+          },
+          "CatBoost": {
+            "AUC": 0.48,
+            "PR-AUC": 0.0826,
+            "PR-AUC-trap": 0.0801,
+            "Recall@10%": 0.1294,
+            "Recall@20%": 0.2235
+          }
+        },
+        "vs_all_controls": {
+          "Logit": {
+            "AUC": 0.6359,
+            "PR-AUC": 0.065,
+            "PR-AUC-trap": 0.0631,
+            "Recall@10%": 0.1882,
+            "Recall@20%": 0.4
+          },
+          "CatBoost": {
+            "AUC": 0.4951,
+            "PR-AUC": 0.0572,
+            "PR-AUC-trap": 0.0557,
+            "Recall@10%": 0.1059,
+            "Recall@20%": 0.2235
+          }
+        }
+      },
+      "info_financial_pfutp": {
+        "n_pos_isins": 11,
+        "n_pos_rows": 305,
+        "n_peer_ctrl_rows": 1950,
+        "vs_peer_controls": {
+          "Logit": {
+            "AUC": 0.6994,
+            "PR-AUC": 0.2411,
+            "PR-AUC-trap": 0.2393,
+            "Recall@10%": 0.2066,
+            "Recall@20%": 0.4066
+          },
+          "CatBoost": {
+            "AUC": 0.5698,
+            "PR-AUC": 0.1558,
+            "PR-AUC-trap": 0.1541,
+            "Recall@10%": 0.1016,
+            "Recall@20%": 0.2262
+          }
+        },
+        "vs_all_controls": {
+          "Logit": {
+            "AUC": 0.6994,
+            "PR-AUC": 0.2411,
+            "PR-AUC-trap": 0.2393,
+            "Recall@10%": 0.2066,
+            "Recall@20%": 0.4066
+          },
+          "CatBoost": {
+            "AUC": 0.5698,
+            "PR-AUC": 0.1558,
+            "PR-AUC-trap": 0.1541,
+            "Recall@10%": 0.1016,
+            "Recall@20%": 0.2262
+          }
+        }
+      }
+    }
+  },
+  "two_clock": {
+    "availability": [
+      {
+        "cutoff": "2020-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 0,
+        "public_trade_based_isins": 0,
+        "public_info_fin_isins": 0,
+        "pre_cutoff_pos_months_eventual": 298,
+        "pre_cutoff_pos_months_public": 0,
+        "pct_pre_cutoff_labels_public": 0.0,
+        "public_symbols": []
+      },
+      {
+        "cutoff": "2021-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 1,
+        "public_trade_based_isins": 1,
+        "public_info_fin_isins": 0,
+        "pre_cutoff_pos_months_eventual": 347,
+        "pre_cutoff_pos_months_public": 22,
+        "pct_pre_cutoff_labels_public": 6.3,
+        "public_symbols": [
+          "VAKRANGEE"
+        ]
+      },
+      {
+        "cutoff": "2022-06-30",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 3,
+        "public_trade_based_isins": 2,
+        "public_info_fin_isins": 1,
+        "pre_cutoff_pos_months_eventual": 371,
+        "pre_cutoff_pos_months_public": 71,
+        "pct_pre_cutoff_labels_public": 19.1,
+        "public_symbols": [
+          "ARCOTECH",
+          "URJA",
+          "VAKRANGEE"
+        ]
+      },
+      {
+        "cutoff": "2022-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 6,
+        "public_trade_based_isins": 2,
+        "public_info_fin_isins": 4,
+        "pre_cutoff_pos_months_eventual": 384,
+        "pre_cutoff_pos_months_public": 157,
+        "pct_pre_cutoff_labels_public": 40.9,
+        "public_symbols": [
+          "ARCOTECH",
+          "CGPOWER",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE"
+        ]
+      },
+      {
+        "cutoff": "2023-03-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 7,
+        "public_trade_based_isins": 2,
+        "public_info_fin_isins": 5,
+        "pre_cutoff_pos_months_eventual": 390,
+        "pre_cutoff_pos_months_public": 161,
+        "pct_pre_cutoff_labels_public": 41.3,
+        "public_symbols": [
+          "ARCOTECH",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE"
+        ]
+      },
+      {
+        "cutoff": "2023-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 10,
+        "public_trade_based_isins": 4,
+        "public_info_fin_isins": 6,
+        "pre_cutoff_pos_months_eventual": 390,
+        "pre_cutoff_pos_months_public": 229,
+        "pct_pre_cutoff_labels_public": 58.7,
+        "public_symbols": [
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ]
+      },
+      {
+        "cutoff": "2024-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 12,
+        "public_trade_based_isins": 4,
+        "public_info_fin_isins": 8,
+        "pre_cutoff_pos_months_eventual": 390,
+        "pre_cutoff_pos_months_public": 253,
+        "pct_pre_cutoff_labels_public": 64.9,
+        "public_symbols": [
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ]
+      },
+      {
+        "cutoff": "2025-06-30",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 14,
+        "public_trade_based_isins": 4,
+        "public_info_fin_isins": 10,
+        "pre_cutoff_pos_months_eventual": 390,
+        "pre_cutoff_pos_months_public": 334,
+        "pct_pre_cutoff_labels_public": 85.6,
+        "public_symbols": [
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "ONELIFECAP",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "SEYAIND",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ]
+      },
+      {
+        "cutoff": "2026-12-31",
+        "total_pos_isins_in_panel": 17,
+        "public_pos_isins_by_cutoff": 17,
+        "public_trade_based_isins": 6,
+        "public_info_fin_isins": 11,
+        "pre_cutoff_pos_months_eventual": 390,
+        "pre_cutoff_pos_months_public": 390,
+        "pct_pre_cutoff_labels_public": 100.0,
+        "public_symbols": [
+          "AKASH",
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "SEYAIND",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ]
+      }
+    ],
+    "calendar_forward": [
+      {
+        "cutoff": "2020-12-31",
+        "n_train_months_total": 1788,
+        "n_train_pos_eventual": 298,
+        "n_train_pos_public": 0,
+        "n_train_pos_hidden": 298,
+        "n_test_total": 552,
+        "n_test_pos_eventual": 92,
+        "public_train_isins": [],
+        "feature_sets": {
+          "base_9": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 1788,
+              "n_train_pos": 298,
+              "n_test": 552,
+              "n_test_pos": 92,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6531,
+                "PR-AUC": 0.2077,
+                "PR-AUC-trap": 0.2042,
+                "Recall@10%": 0.0326,
+                "Recall@20%": 0.2283
+              },
+              "CatBoost": {
+                "AUC": 0.6484,
+                "PR-AUC": 0.2349,
+                "PR-AUC-trap": 0.2309,
+                "Recall@10%": 0.0978,
+                "Recall@20%": 0.25
+              }
+            },
+            "two_clock_censored": {
+              "status": "INSUFFICIENT_CLASS_SUPPORT",
+              "n_train": 1490,
+              "n_train_pos": 0,
+              "n_test": 552,
+              "n_test_pos": 92
+            },
+            "two_clock_realtime_neg": {
+              "status": "INSUFFICIENT_CLASS_SUPPORT",
+              "n_train": 1788,
+              "n_train_pos": 0,
+              "n_test": 552,
+              "n_test_pos": 92
+            }
+          },
+          "car_6m": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 1788,
+              "n_train_pos": 298,
+              "n_test": 552,
+              "n_test_pos": 92,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.5974,
+                "PR-AUC": 0.289,
+                "PR-AUC-trap": 0.2858,
+                "Recall@10%": 0.2065,
+                "Recall@20%": 0.337
+              },
+              "CatBoost": {
+                "AUC": 0.6022,
+                "PR-AUC": 0.2564,
+                "PR-AUC-trap": 0.2532,
+                "Recall@10%": 0.1413,
+                "Recall@20%": 0.2717
+              }
+            },
+            "two_clock_censored": {
+              "status": "INSUFFICIENT_CLASS_SUPPORT",
+              "n_train": 1490,
+              "n_train_pos": 0,
+              "n_test": 552,
+              "n_test_pos": 92
+            },
+            "two_clock_realtime_neg": {
+              "status": "INSUFFICIENT_CLASS_SUPPORT",
+              "n_train": 1788,
+              "n_train_pos": 0,
+              "n_test": 552,
+              "n_test_pos": 92
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2021-12-31",
+        "n_train_months_total": 2082,
+        "n_train_pos_eventual": 347,
+        "n_train_pos_public": 22,
+        "n_train_pos_hidden": 325,
+        "n_test_total": 258,
+        "n_test_pos_eventual": 43,
+        "public_train_isins": [
+          "VAKRANGEE"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2082,
+              "n_train_pos": 347,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6782,
+                "PR-AUC": 0.2221,
+                "PR-AUC-trap": 0.2146,
+                "Recall@10%": 0.0465,
+                "Recall@20%": 0.2326
+              },
+              "CatBoost": {
+                "AUC": 0.7177,
+                "PR-AUC": 0.2869,
+                "PR-AUC-trap": 0.2725,
+                "Recall@10%": 0.1395,
+                "Recall@20%": 0.2326
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1757,
+              "n_train_pos": 22,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3468,
+                "PR-AUC": 0.1229,
+                "PR-AUC-trap": 0.1188,
+                "Recall@10%": 0.0233,
+                "Recall@20%": 0.0465
+              },
+              "CatBoost": {
+                "AUC": 0.5217,
+                "PR-AUC": 0.1764,
+                "PR-AUC-trap": 0.1686,
+                "Recall@10%": 0.093,
+                "Recall@20%": 0.186
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2082,
+              "n_train_pos": 22,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3388,
+                "PR-AUC": 0.1213,
+                "PR-AUC-trap": 0.1174,
+                "Recall@10%": 0.0233,
+                "Recall@20%": 0.0465
+              },
+              "CatBoost": {
+                "AUC": 0.509,
+                "PR-AUC": 0.1732,
+                "PR-AUC-trap": 0.1654,
+                "Recall@10%": 0.093,
+                "Recall@20%": 0.2093
+              }
+            }
+          },
+          "car_6m": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2082,
+              "n_train_pos": 347,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6499,
+                "PR-AUC": 0.3717,
+                "PR-AUC-trap": 0.3669,
+                "Recall@10%": 0.2093,
+                "Recall@20%": 0.3256
+              },
+              "CatBoost": {
+                "AUC": 0.6233,
+                "PR-AUC": 0.28,
+                "PR-AUC-trap": 0.2658,
+                "Recall@10%": 0.186,
+                "Recall@20%": 0.2558
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1757,
+              "n_train_pos": 22,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3548,
+                "PR-AUC": 0.1265,
+                "PR-AUC-trap": 0.1216,
+                "Recall@10%": 0.0233,
+                "Recall@20%": 0.0698
+              },
+              "CatBoost": {
+                "AUC": 0.4826,
+                "PR-AUC": 0.1893,
+                "PR-AUC-trap": 0.1765,
+                "Recall@10%": 0.1395,
+                "Recall@20%": 0.2558
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2082,
+              "n_train_pos": 22,
+              "n_test": 258,
+              "n_test_pos": 43,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3493,
+                "PR-AUC": 0.1254,
+                "PR-AUC-trap": 0.1205,
+                "Recall@10%": 0.0233,
+                "Recall@20%": 0.0698
+              },
+              "CatBoost": {
+                "AUC": 0.464,
+                "PR-AUC": 0.1785,
+                "PR-AUC-trap": 0.1691,
+                "Recall@10%": 0.1628,
+                "Recall@20%": 0.2558
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2022-06-30",
+        "n_train_months_total": 2226,
+        "n_train_pos_eventual": 371,
+        "n_train_pos_public": 71,
+        "n_train_pos_hidden": 300,
+        "n_test_total": 114,
+        "n_test_pos_eventual": 19,
+        "public_train_isins": [
+          "ARCOTECH",
+          "URJA",
+          "VAKRANGEE"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2226,
+              "n_train_pos": 371,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.7324,
+                "PR-AUC": 0.2611,
+                "PR-AUC-trap": 0.2464,
+                "Recall@10%": 0.0526,
+                "Recall@20%": 0.2632
+              },
+              "CatBoost": {
+                "AUC": 0.7657,
+                "PR-AUC": 0.3051,
+                "PR-AUC-trap": 0.2852,
+                "Recall@10%": 0.1053,
+                "Recall@20%": 0.3158
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1926,
+              "n_train_pos": 71,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3922,
+                "PR-AUC": 0.1368,
+                "PR-AUC-trap": 0.1268,
+                "Recall@10%": 0.0526,
+                "Recall@20%": 0.0526
+              },
+              "CatBoost": {
+                "AUC": 0.564,
+                "PR-AUC": 0.2047,
+                "PR-AUC-trap": 0.1892,
+                "Recall@10%": 0.1053,
+                "Recall@20%": 0.2632
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2226,
+              "n_train_pos": 71,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.3856,
+                "PR-AUC": 0.134,
+                "PR-AUC-trap": 0.1251,
+                "Recall@10%": 0.0526,
+                "Recall@20%": 0.0526
+              },
+              "CatBoost": {
+                "AUC": 0.5828,
+                "PR-AUC": 0.2235,
+                "PR-AUC-trap": 0.2023,
+                "Recall@10%": 0.1053,
+                "Recall@20%": 0.3158
+              }
+            }
+          },
+          "car_6m": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2226,
+              "n_train_pos": 371,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6632,
+                "PR-AUC": 0.2861,
+                "PR-AUC-trap": 0.2731,
+                "Recall@10%": 0.1053,
+                "Recall@20%": 0.3158
+              },
+              "CatBoost": {
+                "AUC": 0.6316,
+                "PR-AUC": 0.2263,
+                "PR-AUC-trap": 0.2057,
+                "Recall@10%": 0.1053,
+                "Recall@20%": 0.2632
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1926,
+              "n_train_pos": 71,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.559,
+                "PR-AUC": 0.2347,
+                "PR-AUC-trap": 0.2085,
+                "Recall@10%": 0.1579,
+                "Recall@20%": 0.3158
+              },
+              "CatBoost": {
+                "AUC": 0.5928,
+                "PR-AUC": 0.2296,
+                "PR-AUC-trap": 0.2105,
+                "Recall@10%": 0.1579,
+                "Recall@20%": 0.3158
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2226,
+              "n_train_pos": 71,
+              "n_test": 114,
+              "n_test_pos": 19,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.5424,
+                "PR-AUC": 0.2102,
+                "PR-AUC-trap": 0.1863,
+                "Recall@10%": 0.0526,
+                "Recall@20%": 0.2632
+              },
+              "CatBoost": {
+                "AUC": 0.5773,
+                "PR-AUC": 0.2362,
+                "PR-AUC-trap": 0.2133,
+                "Recall@10%": 0.1579,
+                "Recall@20%": 0.3158
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2022-12-31",
+        "n_train_months_total": 2304,
+        "n_train_pos_eventual": 384,
+        "n_train_pos_public": 157,
+        "n_train_pos_hidden": 227,
+        "n_test_total": 36,
+        "n_test_pos_eventual": 6,
+        "public_train_isins": [
+          "ARCOTECH",
+          "CGPOWER",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2304,
+              "n_train_pos": 384,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6667,
+                "PR-AUC": 0.2519,
+                "PR-AUC-trap": 0.2139,
+                "Recall@10%": 0.0,
+                "Recall@20%": 0.1667
+              },
+              "CatBoost": {
+                "AUC": 0.7389,
+                "PR-AUC": 0.2907,
+                "PR-AUC-trap": 0.2506,
+                "Recall@10%": 0.0,
+                "Recall@20%": 0.1667
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 2077,
+              "n_train_pos": 157,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.65,
+                "PR-AUC": 0.2949,
+                "PR-AUC-trap": 0.229,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.1667
+              },
+              "CatBoost": {
+                "AUC": 0.8222,
+                "PR-AUC": 0.4205,
+                "PR-AUC-trap": 0.3449,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.5
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2304,
+              "n_train_pos": 157,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6556,
+                "PR-AUC": 0.3143,
+                "PR-AUC-trap": 0.2452,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.3333
+              },
+              "CatBoost": {
+                "AUC": 0.7833,
+                "PR-AUC": 0.3926,
+                "PR-AUC-trap": 0.3175,
+                "Recall@10%": 0.3333,
+                "Recall@20%": 0.3333
+              }
+            }
+          },
+          "car_6m": {
+            "hindsight_paper_split": {
+              "status": "OK",
+              "n_train": 2304,
+              "n_train_pos": 384,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.6222,
+                "PR-AUC": 0.2268,
+                "PR-AUC-trap": 0.1882,
+                "Recall@10%": 0.0,
+                "Recall@20%": 0.1667
+              },
+              "CatBoost": {
+                "AUC": 0.6111,
+                "PR-AUC": 0.2177,
+                "PR-AUC-trap": 0.1828,
+                "Recall@10%": 0.0,
+                "Recall@20%": 0.1667
+              }
+            },
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 2077,
+              "n_train_pos": 157,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.5167,
+                "PR-AUC": 0.2408,
+                "PR-AUC-trap": 0.1794,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.1667
+              },
+              "CatBoost": {
+                "AUC": 0.7667,
+                "PR-AUC": 0.3834,
+                "PR-AUC-trap": 0.3215,
+                "Recall@10%": 0.3333,
+                "Recall@20%": 0.5
+              }
+            },
+            "two_clock_realtime_neg": {
+              "status": "OK",
+              "n_train": 2304,
+              "n_train_pos": 157,
+              "n_test": 36,
+              "n_test_pos": 6,
+              "test_base_rate": 0.1667,
+              "Logit": {
+                "AUC": 0.4889,
+                "PR-AUC": 0.3161,
+                "PR-AUC-trap": 0.297,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.1667
+              },
+              "CatBoost": {
+                "AUC": 0.75,
+                "PR-AUC": 0.3702,
+                "PR-AUC-trap": 0.3166,
+                "Recall@10%": 0.1667,
+                "Recall@20%": 0.6667
+              }
+            }
+          }
+        }
+      }
+    ],
+    "order_discovery": [
+      {
+        "cutoff": "2021-12-31",
+        "n_public_pos_isins": 1,
+        "n_future_pos_isins": 16,
+        "n_public_pos_months": 22,
+        "n_future_pos_months": 368,
+        "public_isins": [
+          "VAKRANGEE"
+        ],
+        "future_isins": [
+          "AKASH",
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "SEYAIND",
+          "URJA",
+          "VISHAL"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1004,
+              "n_train_pos": 22,
+              "n_test": 1336,
+              "n_test_pos": 368,
+              "test_base_rate": 0.2754,
+              "Logit": {
+                "AUC": 0.3458,
+                "PR-AUC": 0.2104,
+                "PR-AUC-trap": 0.2091,
+                "Recall@10%": 0.0571,
+                "Recall@20%": 0.1114
+              },
+              "CatBoost": {
+                "AUC": 0.5138,
+                "PR-AUC": 0.273,
+                "PR-AUC-trap": 0.2716,
+                "Recall@10%": 0.087,
+                "Recall@20%": 0.1848
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 22,
+              "n_test": 1336,
+              "n_test_pos": 368,
+              "test_base_rate": 0.2754,
+              "Logit": {
+                "AUC": 0.314,
+                "PR-AUC": 0.1999,
+                "PR-AUC-trap": 0.1987,
+                "Recall@10%": 0.0516,
+                "Recall@20%": 0.0897
+              },
+              "CatBoost": {
+                "AUC": 0.4833,
+                "PR-AUC": 0.2552,
+                "PR-AUC-trap": 0.254,
+                "Recall@10%": 0.0788,
+                "Recall@20%": 0.1603
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1004,
+              "n_train_pos": 22,
+              "n_test": 1336,
+              "n_test_pos": 368,
+              "test_base_rate": 0.2754,
+              "Logit": {
+                "AUC": 0.33,
+                "PR-AUC": 0.2119,
+                "PR-AUC-trap": 0.2103,
+                "Recall@10%": 0.0571,
+                "Recall@20%": 0.106
+              },
+              "CatBoost": {
+                "AUC": 0.4676,
+                "PR-AUC": 0.2641,
+                "PR-AUC-trap": 0.2621,
+                "Recall@10%": 0.1005,
+                "Recall@20%": 0.1848
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 22,
+              "n_test": 1336,
+              "n_test_pos": 368,
+              "test_base_rate": 0.2754,
+              "Logit": {
+                "AUC": 0.3187,
+                "PR-AUC": 0.2044,
+                "PR-AUC-trap": 0.2029,
+                "Recall@10%": 0.0462,
+                "Recall@20%": 0.0897
+              },
+              "CatBoost": {
+                "AUC": 0.4708,
+                "PR-AUC": 0.2536,
+                "PR-AUC-trap": 0.2525,
+                "Recall@10%": 0.0897,
+                "Recall@20%": 0.1739
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2022-06-30",
+        "n_public_pos_isins": 3,
+        "n_future_pos_isins": 14,
+        "n_public_pos_months": 71,
+        "n_future_pos_months": 319,
+        "public_isins": [
+          "ARCOTECH",
+          "URJA",
+          "VAKRANGEE"
+        ],
+        "future_isins": [
+          "AKASH",
+          "AKG",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "SEYAIND",
+          "VISHAL"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1053,
+              "n_train_pos": 71,
+              "n_test": 1287,
+              "n_test_pos": 319,
+              "test_base_rate": 0.2479,
+              "Logit": {
+                "AUC": 0.3746,
+                "PR-AUC": 0.2143,
+                "PR-AUC-trap": 0.212,
+                "Recall@10%": 0.0972,
+                "Recall@20%": 0.1536
+              },
+              "CatBoost": {
+                "AUC": 0.4807,
+                "PR-AUC": 0.2505,
+                "PR-AUC-trap": 0.2491,
+                "Recall@10%": 0.0972,
+                "Recall@20%": 0.2006
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 71,
+              "n_test": 1287,
+              "n_test_pos": 319,
+              "test_base_rate": 0.2479,
+              "Logit": {
+                "AUC": 0.3422,
+                "PR-AUC": 0.1983,
+                "PR-AUC-trap": 0.1962,
+                "Recall@10%": 0.069,
+                "Recall@20%": 0.1285
+              },
+              "CatBoost": {
+                "AUC": 0.4438,
+                "PR-AUC": 0.2137,
+                "PR-AUC-trap": 0.2123,
+                "Recall@10%": 0.0533,
+                "Recall@20%": 0.1348
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1053,
+              "n_train_pos": 71,
+              "n_test": 1287,
+              "n_test_pos": 319,
+              "test_base_rate": 0.2479,
+              "Logit": {
+                "AUC": 0.6153,
+                "PR-AUC": 0.334,
+                "PR-AUC-trap": 0.3316,
+                "Recall@10%": 0.1724,
+                "Recall@20%": 0.2821
+              },
+              "CatBoost": {
+                "AUC": 0.6051,
+                "PR-AUC": 0.3268,
+                "PR-AUC-trap": 0.3246,
+                "Recall@10%": 0.1505,
+                "Recall@20%": 0.279
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 71,
+              "n_test": 1287,
+              "n_test_pos": 319,
+              "test_base_rate": 0.2479,
+              "Logit": {
+                "AUC": 0.5483,
+                "PR-AUC": 0.2915,
+                "PR-AUC-trap": 0.2891,
+                "Recall@10%": 0.1411,
+                "Recall@20%": 0.2288
+              },
+              "CatBoost": {
+                "AUC": 0.5314,
+                "PR-AUC": 0.2453,
+                "PR-AUC-trap": 0.2441,
+                "Recall@10%": 0.0752,
+                "Recall@20%": 0.1724
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2022-12-31",
+        "n_public_pos_isins": 6,
+        "n_future_pos_isins": 11,
+        "n_public_pos_months": 157,
+        "n_future_pos_months": 233,
+        "public_isins": [
+          "ARCOTECH",
+          "CGPOWER",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE"
+        ],
+        "future_isins": [
+          "AKASH",
+          "AKG",
+          "BCG",
+          "COFFEEDAY",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SEYAIND",
+          "VISHAL"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1139,
+              "n_train_pos": 157,
+              "n_test": 1201,
+              "n_test_pos": 233,
+              "test_base_rate": 0.194,
+              "Logit": {
+                "AUC": 0.6094,
+                "PR-AUC": 0.2543,
+                "PR-AUC-trap": 0.2515,
+                "Recall@10%": 0.1416,
+                "Recall@20%": 0.2747
+              },
+              "CatBoost": {
+                "AUC": 0.4799,
+                "PR-AUC": 0.2086,
+                "PR-AUC-trap": 0.2067,
+                "Recall@10%": 0.1116,
+                "Recall@20%": 0.2017
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 157,
+              "n_test": 1201,
+              "n_test_pos": 233,
+              "test_base_rate": 0.194,
+              "Logit": {
+                "AUC": 0.5022,
+                "PR-AUC": 0.2047,
+                "PR-AUC-trap": 0.2022,
+                "Recall@10%": 0.103,
+                "Recall@20%": 0.2146
+              },
+              "CatBoost": {
+                "AUC": 0.413,
+                "PR-AUC": 0.1575,
+                "PR-AUC-trap": 0.156,
+                "Recall@10%": 0.03,
+                "Recall@20%": 0.1245
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1139,
+              "n_train_pos": 157,
+              "n_test": 1201,
+              "n_test_pos": 233,
+              "test_base_rate": 0.194,
+              "Logit": {
+                "AUC": 0.6347,
+                "PR-AUC": 0.2725,
+                "PR-AUC-trap": 0.2697,
+                "Recall@10%": 0.1631,
+                "Recall@20%": 0.3219
+              },
+              "CatBoost": {
+                "AUC": 0.5399,
+                "PR-AUC": 0.2332,
+                "PR-AUC-trap": 0.23,
+                "Recall@10%": 0.1202,
+                "Recall@20%": 0.2103
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 157,
+              "n_test": 1201,
+              "n_test_pos": 233,
+              "test_base_rate": 0.194,
+              "Logit": {
+                "AUC": 0.6057,
+                "PR-AUC": 0.2531,
+                "PR-AUC-trap": 0.2505,
+                "Recall@10%": 0.1416,
+                "Recall@20%": 0.3133
+              },
+              "CatBoost": {
+                "AUC": 0.4923,
+                "PR-AUC": 0.1768,
+                "PR-AUC-trap": 0.1755,
+                "Recall@10%": 0.0515,
+                "Recall@20%": 0.1245
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2023-06-30",
+        "n_public_pos_isins": 9,
+        "n_future_pos_isins": 8,
+        "n_public_pos_months": 225,
+        "n_future_pos_months": 165,
+        "public_isins": [
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ],
+        "future_isins": [
+          "AKASH",
+          "AKG",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SEYAIND"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1207,
+              "n_train_pos": 225,
+              "n_test": 1133,
+              "n_test_pos": 165,
+              "test_base_rate": 0.1456,
+              "Logit": {
+                "AUC": 0.7542,
+                "PR-AUC": 0.2663,
+                "PR-AUC-trap": 0.2631,
+                "Recall@10%": 0.1758,
+                "Recall@20%": 0.4
+              },
+              "CatBoost": {
+                "AUC": 0.6382,
+                "PR-AUC": 0.2146,
+                "PR-AUC-trap": 0.2119,
+                "Recall@10%": 0.1636,
+                "Recall@20%": 0.2909
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 225,
+              "n_test": 1133,
+              "n_test_pos": 165,
+              "test_base_rate": 0.1456,
+              "Logit": {
+                "AUC": 0.7452,
+                "PR-AUC": 0.2556,
+                "PR-AUC-trap": 0.2527,
+                "Recall@10%": 0.1576,
+                "Recall@20%": 0.3879
+              },
+              "CatBoost": {
+                "AUC": 0.5257,
+                "PR-AUC": 0.1403,
+                "PR-AUC-trap": 0.139,
+                "Recall@10%": 0.0303,
+                "Recall@20%": 0.1576
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1207,
+              "n_train_pos": 225,
+              "n_test": 1133,
+              "n_test_pos": 165,
+              "test_base_rate": 0.1456,
+              "Logit": {
+                "AUC": 0.6899,
+                "PR-AUC": 0.2736,
+                "PR-AUC-trap": 0.2697,
+                "Recall@10%": 0.2,
+                "Recall@20%": 0.4121
+              },
+              "CatBoost": {
+                "AUC": 0.5812,
+                "PR-AUC": 0.2221,
+                "PR-AUC-trap": 0.2174,
+                "Recall@10%": 0.1879,
+                "Recall@20%": 0.2909
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 225,
+              "n_test": 1133,
+              "n_test_pos": 165,
+              "test_base_rate": 0.1456,
+              "Logit": {
+                "AUC": 0.6798,
+                "PR-AUC": 0.261,
+                "PR-AUC-trap": 0.2572,
+                "Recall@10%": 0.2121,
+                "Recall@20%": 0.4
+              },
+              "CatBoost": {
+                "AUC": 0.4846,
+                "PR-AUC": 0.1358,
+                "PR-AUC-trap": 0.134,
+                "Recall@10%": 0.0727,
+                "Recall@20%": 0.1636
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2023-12-31",
+        "n_public_pos_isins": 10,
+        "n_future_pos_isins": 7,
+        "n_public_pos_months": 229,
+        "n_future_pos_months": 161,
+        "public_isins": [
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ],
+        "future_isins": [
+          "AKASH",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "RHFL",
+          "ROHLTD",
+          "SEYAIND"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1211,
+              "n_train_pos": 229,
+              "n_test": 1129,
+              "n_test_pos": 161,
+              "test_base_rate": 0.1426,
+              "Logit": {
+                "AUC": 0.7598,
+                "PR-AUC": 0.2648,
+                "PR-AUC-trap": 0.2615,
+                "Recall@10%": 0.1863,
+                "Recall@20%": 0.4161
+              },
+              "CatBoost": {
+                "AUC": 0.631,
+                "PR-AUC": 0.1975,
+                "PR-AUC-trap": 0.1942,
+                "Recall@10%": 0.1553,
+                "Recall@20%": 0.2857
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 229,
+              "n_test": 1129,
+              "n_test_pos": 161,
+              "test_base_rate": 0.1426,
+              "Logit": {
+                "AUC": 0.7571,
+                "PR-AUC": 0.2592,
+                "PR-AUC-trap": 0.256,
+                "Recall@10%": 0.1739,
+                "Recall@20%": 0.3975
+              },
+              "CatBoost": {
+                "AUC": 0.5213,
+                "PR-AUC": 0.1365,
+                "PR-AUC-trap": 0.1351,
+                "Recall@10%": 0.0435,
+                "Recall@20%": 0.1429
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1211,
+              "n_train_pos": 229,
+              "n_test": 1129,
+              "n_test_pos": 161,
+              "test_base_rate": 0.1426,
+              "Logit": {
+                "AUC": 0.6976,
+                "PR-AUC": 0.2722,
+                "PR-AUC-trap": 0.2683,
+                "Recall@10%": 0.205,
+                "Recall@20%": 0.4037
+              },
+              "CatBoost": {
+                "AUC": 0.567,
+                "PR-AUC": 0.202,
+                "PR-AUC-trap": 0.1981,
+                "Recall@10%": 0.1925,
+                "Recall@20%": 0.2671
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 229,
+              "n_test": 1129,
+              "n_test_pos": 161,
+              "test_base_rate": 0.1426,
+              "Logit": {
+                "AUC": 0.6928,
+                "PR-AUC": 0.2626,
+                "PR-AUC-trap": 0.2589,
+                "Recall@10%": 0.2112,
+                "Recall@20%": 0.4161
+              },
+              "CatBoost": {
+                "AUC": 0.482,
+                "PR-AUC": 0.1344,
+                "PR-AUC-trap": 0.1326,
+                "Recall@10%": 0.0807,
+                "Recall@20%": 0.1925
+              }
+            }
+          }
+        }
+      },
+      {
+        "cutoff": "2024-12-31",
+        "n_public_pos_isins": 12,
+        "n_future_pos_isins": 5,
+        "n_public_pos_months": 253,
+        "n_future_pos_months": 137,
+        "public_isins": [
+          "AKG",
+          "ARCOTECH",
+          "BCG",
+          "CGPOWER",
+          "COFFEEDAY",
+          "INDUSINDBK",
+          "RHFL",
+          "ROHLTD",
+          "SECURKLOUD",
+          "URJA",
+          "VAKRANGEE",
+          "VISHAL"
+        ],
+        "future_isins": [
+          "AKASH",
+          "MOKSH",
+          "ONELIFECAP",
+          "RAJESHEXPO",
+          "SEYAIND"
+        ],
+        "feature_sets": {
+          "base_9": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1235,
+              "n_train_pos": 253,
+              "n_test": 1105,
+              "n_test_pos": 137,
+              "test_base_rate": 0.124,
+              "Logit": {
+                "AUC": 0.7707,
+                "PR-AUC": 0.2449,
+                "PR-AUC-trap": 0.2412,
+                "Recall@10%": 0.1971,
+                "Recall@20%": 0.438
+              },
+              "CatBoost": {
+                "AUC": 0.5939,
+                "PR-AUC": 0.1716,
+                "PR-AUC-trap": 0.1674,
+                "Recall@10%": 0.146,
+                "Recall@20%": 0.2336
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 253,
+              "n_test": 1105,
+              "n_test_pos": 137,
+              "test_base_rate": 0.124,
+              "Logit": {
+                "AUC": 0.7604,
+                "PR-AUC": 0.2326,
+                "PR-AUC-trap": 0.2292,
+                "Recall@10%": 0.1752,
+                "Recall@20%": 0.4161
+              },
+              "CatBoost": {
+                "AUC": 0.4772,
+                "PR-AUC": 0.1095,
+                "PR-AUC-trap": 0.1079,
+                "Recall@10%": 0.0584,
+                "Recall@20%": 0.0949
+              }
+            }
+          },
+          "car_6m": {
+            "two_clock_censored": {
+              "status": "OK",
+              "n_train": 1235,
+              "n_train_pos": 253,
+              "n_test": 1105,
+              "n_test_pos": 137,
+              "test_base_rate": 0.124,
+              "Logit": {
+                "AUC": 0.6861,
+                "PR-AUC": 0.2509,
+                "PR-AUC-trap": 0.2466,
+                "Recall@10%": 0.219,
+                "Recall@20%": 0.4161
+              },
+              "CatBoost": {
+                "AUC": 0.5515,
+                "PR-AUC": 0.18,
+                "PR-AUC-trap": 0.1747,
+                "Recall@10%": 0.1825,
+                "Recall@20%": 0.2628
+              }
+            },
+            "two_clock_realtime_neg_future_as_0": {
+              "status": "OK",
+              "n_train": 1372,
+              "n_train_pos": 253,
+              "n_test": 1105,
+              "n_test_pos": 137,
+              "test_base_rate": 0.124,
+              "Logit": {
+                "AUC": 0.6759,
+                "PR-AUC": 0.2357,
+                "PR-AUC-trap": 0.2314,
+                "Recall@10%": 0.219,
+                "Recall@20%": 0.4088
+              },
+              "CatBoost": {
+                "AUC": 0.4591,
+                "PR-AUC": 0.1097,
+                "PR-AUC-trap": 0.1081,
+                "Recall@10%": 0.0803,
+                "Recall@20%": 0.1825
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "sector": "Financial Services",
+      "industry": "Stockbroking & Allied",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 60,
+      "window": "2018-04 to 2023-03",
+      "order_date": "2025-03-28",
+      "summary": "Onelife Capital Advisors Final Order"
+    },
+    {
+      "symbol": "BCG",
+      "isin": "INE425B01027",
+      "sector": "Information Technology",
+      "industry": "IT Enabled Services",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 57,
+      "window": "2015-04 to 2020-03",
+      "order_date": "2023-04-13",
+      "summary": "Brightcom Group Interim Order cum SCN"
+    },
+    {
+      "symbol": "CGPOWER",
+      "isin": "INE067A01029",
+      "sector": "Industrials",
+      "industry": "Capital Goods",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 51,
+      "window": "2015-04 to 2019-09",
+      "order_date": "2022-10-04",
+      "summary": "CG Power Final Order"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "sector": "Consumer Discretionary",
+      "industry": "Gems, Jewellery And Watches",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 36,
+      "window": "2020-04 to 2024-03",
+      "order_date": "2026-06-03",
+      "summary": "Rajesh Exports Interim Order"
+    },
+    {
+      "symbol": "SECURKLOUD",
+      "isin": "INE650K01021",
+      "sector": "Information Technology",
+      "industry": "IT Enabled Services",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 34,
+      "window": "2017-04 to 2020-12",
+      "order_date": "2022-12-16",
+      "summary": "SecureKloud/8k Miles Final Order"
+    },
+    {
+      "symbol": "ARCOTECH",
+      "isin": "INE574I01035",
+      "sector": "Commodities",
+      "industry": "Copper",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 32,
+      "window": "2015-09 to 2018-04",
+      "order_date": "2022-05-27",
+      "summary": "Historical ISIN INE574I01027 used in 2016-2017 before split to INE574I01035"
+    },
+    {
+      "symbol": "VAKRANGEE",
+      "isin": "INE051B01021",
+      "sector": "Information Technology",
+      "industry": "IT Enabled Services",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 22,
+      "window": "2015-09 to 2016-06",
+      "order_date": "2021-04-26",
+      "summary": "40 entities PFUTP order"
+    },
+    {
+      "symbol": "SEYAIND",
+      "isin": "INE573R01012",
+      "sector": "Commodities",
+      "industry": "Specialty Chemicals",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 21,
+      "window": "2018-04 to 2021-03",
+      "order_date": "2025-05-02",
+      "summary": "Seya Industries Final Order"
+    },
+    {
+      "symbol": "URJA",
+      "isin": "INE550C01020",
+      "sector": "Industrials",
+      "industry": "Other Electrical Equipment",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 17,
+      "window": "2018-04 to 2019-08",
+      "order_date": "2022-05-13",
+      "summary": "Urja Global Final Order"
+    },
+    {
+      "symbol": "RHFL",
+      "isin": "INE217K01011",
+      "sector": "Financial Services",
+      "industry": "Housing Finance Company",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 12,
+      "window": "2018-04 to 2019-03",
+      "order_date": "2024-08-22",
+      "summary": "Reliance Home Finance Final Order"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "sector": "Consumer Discretionary",
+      "industry": "Hotels & Resorts",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 12,
+      "window": "2021-04 to 2022-03",
+      "order_date": "2024-10-11",
+      "summary": "Royal Orchid Hotels Final Order"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "sector": "Consumer Discretionary",
+      "industry": "Gems, Jewellery And Watches",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 11,
+      "window": "2021-05 to 2022-03",
+      "order_date": "2026-07-30",
+      "summary": "Social media manipulation AO"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "sector": "Industrials",
+      "industry": "Civil Construction",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 9,
+      "window": "2021-11 to 2022-07",
+      "order_date": "2026-07-28",
+      "summary": "Market manipulation AO"
+    },
+    {
+      "symbol": "VISHAL",
+      "isin": "INE755Q01025",
+      "sector": "Consumer Discretionary",
+      "industry": "Garments & Apparels",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 7,
+      "window": "2020-03 to 2020-09",
+      "order_date": "2023-06-19",
+      "summary": "Hanif Shekh multi-scrip interim order"
+    },
+    {
+      "symbol": "AKG",
+      "isin": "INE00Y801016",
+      "sector": "Services",
+      "industry": "Commodity Trading",
+      "type": "Trading manipulation",
+      "type_key": "trade",
+      "months": 4,
+      "window": "2020-12 to 2021-03",
+      "order_date": "2023-08-11",
+      "summary": "+214% price rise in 3 months"
+    },
+    {
+      "symbol": "COFFEEDAY",
+      "isin": "INE335K01011",
+      "sector": "Consumer Discretionary",
+      "industry": "Restaurants",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 4,
+      "window": "2019-04 to 2019-07",
+      "order_date": "2023-01-24",
+      "summary": "Coffee Day Enterprises Order"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "isin": "INE095A01012",
+      "sector": "Financial Services",
+      "industry": "Financial Services",
+      "type": "Misleading disclosures / financials",
+      "type_key": "info",
+      "months": 1,
+      "window": "2019-04 to 2019-04",
+      "order_date": "2022-10-31",
+      "summary": "Misleading TV interview statement on 2019-04-24 (PFUTP 3(d), 4(1), 4(2)(f), 4(2)(r))"
+    }
+  ],
+  "attention": [
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-11",
+      "prob": 0.7971,
+      "weight": 0.972,
+      "bag_size": 5,
+      "date": "2021-11-25",
+      "desc": "Updates",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding 'Circulation of unsolicited messages with regard to the securities of the Company'.",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-07",
+      "prob": 0.7098,
+      "weight": 0.533,
+      "bag_size": 4,
+      "date": "2022-07-16",
+      "desc": "Price movement",
+      "text": "AKASH : Significant movement in price has been observed in Akash Infra Projects Limited. The Exchange, in order to ensure that investors have latest relevant information about the company and to inform the market place so that the interest ",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-07",
+      "prob": 0.7009,
+      "weight": 0.7952,
+      "bag_size": 4,
+      "date": "2022-07-06",
+      "desc": "Resignation",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about resignation of Pandoo Naig as Managing Director of the company w.e.f. 06-Jul-2022",
+      "category": "governance"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2022-01",
+      "prob": 0.6787,
+      "weight": 0.5379,
+      "bag_size": 4,
+      "date": "2022-01-20",
+      "desc": "Price movement",
+      "text": "Significant movement in price has been observed in Moksh Ornaments Limited. The Exchange, in order to ensure that investors have latest relevant information about the company and to inform the market place so that the interest of the invest",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-02",
+      "prob": 0.6404,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-02-12",
+      "desc": "Outcome of Board Meeting",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding Board meeting held on February 12, 2021.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2022-02",
+      "prob": 0.6401,
+      "weight": 0.4758,
+      "bag_size": 3,
+      "date": "2022-02-12",
+      "desc": "Copy of Newspaper Publication",
+      "text": "Moksh Ornaments Limited has informed the Exchange about Copy of Newspaper Publication",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "SEYAIND",
+      "isin": "INE573R01012",
+      "month": "2021-02",
+      "prob": 0.6107,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-02-13",
+      "desc": "Outcome of Board Meeting",
+      "text": "Seya Industries Limited has informed the Exchange regarding Board meeting held on February 13, 2021.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-12",
+      "prob": 0.6038,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-12-03",
+      "desc": "Resignation",
+      "text": "Rajesh Exports Limited has informed the Exchange about resignation of Prashant Mehta as Managing Director of the company w.e.f. 03-Dec-2022",
+      "category": "governance"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-05",
+      "prob": 0.5989,
+      "weight": 0.7174,
+      "bag_size": 6,
+      "date": "2022-05-25",
+      "desc": "Demise",
+      "text": "Akash Infra Projects Limited has informed the Exchange about demise of Saumil Thakar as Compliance Officer of the company w.e.f. 24-May-2022",
+      "category": "governance"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-11",
+      "prob": 0.5866,
+      "weight": 0.997,
+      "bag_size": 3,
+      "date": "2022-11-22",
+      "desc": "Postal Ballot",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Voting results and Scrutinizer report of Postal Ballot",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-02",
+      "prob": 0.5804,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-02-14",
+      "desc": "Outcome of Board Meeting",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding Board meeting held on February 14, 2022.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-08",
+      "prob": 0.5544,
+      "weight": 0.9947,
+      "bag_size": 5,
+      "date": "2021-08-13",
+      "desc": "Change in Auditors",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding Change in Auditors of the company.",
+      "category": "governance"
+    },
+    {
+      "symbol": "AKG",
+      "isin": "INE00Y801016",
+      "month": "2021-01",
+      "prob": 0.5409,
+      "weight": 0.6973,
+      "bag_size": 5,
+      "date": "2021-01-27",
+      "desc": "Copy of Newspaper Publication",
+      "text": "Akg Exim Limited has informed the Exchange about Copy of Newspaper Publication regarding postal Ballot/remote-evoting result.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-04",
+      "prob": 0.5341,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-04-21",
+      "desc": "General updates",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Confirmation Certificate under Regulation 74(5) of SEBI (Depositories and Participant) Regulations, 2018Respected Sir/Madam, Sub: Confirmation Certificate under Regulation 74 ",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKG",
+      "isin": "INE00Y801016",
+      "month": "2021-03",
+      "prob": 0.5283,
+      "weight": 1.0,
+      "bag_size": 3,
+      "date": "2021-03-31",
+      "desc": "Trading Window",
+      "text": "Akg Exim Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-05",
+      "prob": 0.5226,
+      "weight": 0.5487,
+      "bag_size": 3,
+      "date": "2021-05-19",
+      "desc": "Outcome of Board Meeting",
+      "text": "Moksh Ornaments Limited has informed the Exchange regarding Board meeting held on May 19, 2021.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-06",
+      "prob": 0.5193,
+      "weight": 0.8791,
+      "bag_size": 7,
+      "date": "2022-06-16",
+      "desc": "Reply to Clarification Sought",
+      "text": "The Exchange had sought clarification from Rajesh Exports Limited with respect to announcement dated 28-03-2022 regarding Cessation.On the basis of aforesaid disclosure, the Listed entity was required to clarify the following:Change in dire",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2023-03",
+      "prob": 0.515,
+      "weight": 0.9946,
+      "bag_size": 2,
+      "date": "2023-03-18",
+      "desc": "Change in Company Secretary/Compliance Officer",
+      "text": "Rajesh Exports Limited has informed the Exchange about Change in Company Secretary/Compliance Officer",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-10",
+      "prob": 0.5088,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-10-06",
+      "desc": "Change in Director(s)",
+      "text": "Rajesh Exports Limited has informed the Exchange regarding Change in Director(s) of the company.",
+      "category": "governance"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-05",
+      "prob": 0.5057,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-05-29",
+      "desc": "Outcome of Board Meeting",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Board Meeting held on 28-May-2022 to consider financial statements for the period ended March 2022, Fund raising and Other business matters",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-04",
+      "prob": 0.5008,
+      "weight": 0.9801,
+      "bag_size": 4,
+      "date": "2022-04-01",
+      "desc": "General updates",
+      "text": "Rajesh Exports Limited has informed the Exchange about Revision in Corporate Governance Report",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-07",
+      "prob": 0.4949,
+      "weight": 0.955,
+      "bag_size": 2,
+      "date": "2021-07-15",
+      "desc": "Related Party Transactions",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about related Party Transactions",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2023-02",
+      "prob": 0.4939,
+      "weight": 0.8087,
+      "bag_size": 3,
+      "date": "2023-02-17",
+      "desc": "Copy of Newspaper Publication",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Copy of Newspaper Publication",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-08",
+      "prob": 0.4882,
+      "weight": 0.7549,
+      "bag_size": 2,
+      "date": "2021-08-07",
+      "desc": "Copy of Newspaper Publication",
+      "text": "Moksh Ornaments Limited has informed the Exchange about Copy of Newspaper Publication",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-12",
+      "prob": 0.4863,
+      "weight": 0.6936,
+      "bag_size": 4,
+      "date": "2021-12-24",
+      "desc": "Trading Window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-04",
+      "prob": 0.479,
+      "weight": 0.4533,
+      "bag_size": 6,
+      "date": "2021-04-08",
+      "desc": "Updates",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding 'Intimation under Regulation 30 of SEBI (LODR) Regulations, 2015'.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-01",
+      "prob": 0.4736,
+      "weight": 0.5382,
+      "bag_size": 2,
+      "date": "2022-01-24",
+      "desc": "Spurt in Volume",
+      "text": "Significant increase in volume has been observed in Rajesh Exports Limited. The Exchange, in order to ensure that investors have latest relevant information about the company and to inform the market place so that the interest of the invest",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-10",
+      "prob": 0.4542,
+      "weight": 0.8979,
+      "bag_size": 5,
+      "date": "2021-10-18",
+      "desc": "Book Closure",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange that Register of Members & Share Transfer Books of the Company will remain closed from 04-Nov-2021 to 10-Nov-2021 for the purpose of MT.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-09",
+      "prob": 0.4535,
+      "weight": 0.974,
+      "bag_size": 5,
+      "date": "2022-09-09",
+      "desc": "Book Closure",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange that Register of Members & Share Transfer Books of the Company will remain closed from 24-Sep-2022 to 30-Sep-2022 for the purpose of Meeting.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-07",
+      "prob": 0.452,
+      "weight": 0.6788,
+      "bag_size": 3,
+      "date": "2021-07-05",
+      "desc": "Record Date",
+      "text": "Moksh Ornaments Limited has informed the Exchange that Record date for the purpose of Split/Subdivision is 15-Jul-2021.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-08",
+      "prob": 0.4513,
+      "weight": 0.6248,
+      "bag_size": 2,
+      "date": "2022-08-01",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange about press release dated 01-Aug-2022 titled Press Release",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-03",
+      "prob": 0.4499,
+      "weight": 0.3699,
+      "bag_size": 4,
+      "date": "2022-03-29",
+      "desc": "Reply to Clarification Sought",
+      "text": "The Exchange had sought clarification from Rajesh Exports Limited with respect to announcement dated 28-03-2022 regarding Appointment.On the basis of aforesaid disclosure, the Listed entity was required to clarify the following:1. Affirmati",
+      "category": "expost_alert"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-11",
+      "prob": 0.4479,
+      "weight": 0.8643,
+      "bag_size": 4,
+      "date": "2021-11-11",
+      "desc": "Related Party Transactions",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about related Party Transactions",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-04",
+      "prob": 0.4468,
+      "weight": 0.527,
+      "bag_size": 3,
+      "date": "2022-04-26",
+      "desc": "General updates",
+      "text": "Akash Infra Projects Limited has informed the Exchange about Disclosure under Reg. 74 (5) of SEBI (DP) Regulations, 2018 for the quarter ended on 31st March, 2022.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-05",
+      "prob": 0.4449,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-05-31",
+      "desc": "General updates",
+      "text": "Rajesh Exports Limited has informed the Exchange about Letter received from SEBI",
+      "category": "governance"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-01",
+      "prob": 0.4338,
+      "weight": 0.621,
+      "bag_size": 2,
+      "date": "2021-01-12",
+      "desc": "Acquisition",
+      "text": "Rajesh Exports Limited has informed the Exchange about Acquisition",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-02",
+      "prob": 0.4337,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-02-17",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange regarding a press release dated February 17, 2021, titled \"New Export Order\".",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-11",
+      "prob": 0.4335,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-11-18",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange regarding a press release dated November 18, 2021, titled \"New Export Order\".",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-10",
+      "prob": 0.4304,
+      "weight": 0.9204,
+      "bag_size": 8,
+      "date": "2021-10-20",
+      "desc": "Dividend",
+      "text": "Moksh Ornaments Limited has informed the Exchange that Board of Directors at its meeting held on October 20, 2021, declared Interim Dividend of 0.10 per equity share.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-01",
+      "prob": 0.427,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-01-09",
+      "desc": "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-09",
+      "prob": 0.4226,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-09-17",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange regarding a press release dated September 17, 2021, titled \"Press Release\".",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-10",
+      "prob": 0.4225,
+      "weight": 0.6595,
+      "bag_size": 3,
+      "date": "2021-10-08",
+      "desc": "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-11",
+      "prob": 0.4091,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-11-17",
+      "desc": "Related Party Transactions",
+      "text": "Moksh Ornaments Limited has informed the Exchange about related Party Transactions Related Party Disclosure under Regulation 23 (9) Of SEBI (Listing & Obligations and Disclosure Requirements) (Amendments) Regulations, 2018.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2023-01",
+      "prob": 0.4049,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2023-01-24",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange regarding a press release dated January 24, 2023, titled \"Tripartite Agreement\".",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-03",
+      "prob": 0.4012,
+      "weight": 0.9434,
+      "bag_size": 3,
+      "date": "2021-03-17",
+      "desc": "Related Party Transactions",
+      "text": "Rajesh Exports Limited has informed the Exchange about related Party Transactions",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-11",
+      "prob": 0.3978,
+      "weight": 0.3893,
+      "bag_size": 4,
+      "date": "2022-11-07",
+      "desc": "Press Release",
+      "text": "Rajesh Exports Limited has informed the Exchange about press release dated 07-Nov-2022 titled Press Release",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-03",
+      "prob": 0.3948,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-03-30",
+      "desc": "Trading Window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-07",
+      "prob": 0.3937,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-07-30",
+      "desc": "Related Party Transactions",
+      "text": "Rajesh Exports Limited has informed the Exchange about related Party Transactions",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2022-02",
+      "prob": 0.3854,
+      "weight": 0.4459,
+      "bag_size": 8,
+      "date": "2022-02-12",
+      "desc": "Updates",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange regarding 'Intimation under Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015'.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-09",
+      "prob": 0.3782,
+      "weight": 0.9994,
+      "bag_size": 10,
+      "date": "2021-09-30",
+      "desc": "Trading Window",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKG",
+      "isin": "INE00Y801016",
+      "month": "2021-02",
+      "prob": 0.3744,
+      "weight": 1.0,
+      "bag_size": 4,
+      "date": "2021-02-06",
+      "desc": "Trading Window",
+      "text": "Akg Exim Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-09",
+      "prob": 0.3717,
+      "weight": 0.6005,
+      "bag_size": 10,
+      "date": "2021-09-29",
+      "desc": "Updates",
+      "text": "Cancellation of 14th Annual General Meeting of the Company",
+      "category": "governance"
+    },
+    {
+      "symbol": "SEYAIND",
+      "isin": "INE573R01012",
+      "month": "2021-01",
+      "prob": 0.371,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-01-30",
+      "desc": "Updates",
+      "text": "Seya Industries Limited has informed the Exchange regarding 'Compliance Certificate Under Regulation 74(5) of DP Regulations 2018 for the quarter ended December 31, 2020'.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-07",
+      "prob": 0.3698,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2021-07-12",
+      "desc": "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2021-12",
+      "prob": 0.3641,
+      "weight": 0.5155,
+      "bag_size": 2,
+      "date": "2021-12-29",
+      "desc": "Trading Window",
+      "text": "Akash Infra Projects Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2021-11",
+      "prob": 0.3597,
+      "weight": 0.9626,
+      "bag_size": 2,
+      "date": "2021-11-24",
+      "desc": "Updates",
+      "text": "Akash Infra Projects Limited has informed the Exchange regarding 'receipt of work orders'.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2021-06",
+      "prob": 0.3595,
+      "weight": 1.0,
+      "bag_size": 2,
+      "date": "2021-06-30",
+      "desc": "Trading Window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-04",
+      "prob": 0.358,
+      "weight": 0.4293,
+      "bag_size": 3,
+      "date": "2021-04-03",
+      "desc": "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2022-09",
+      "prob": 0.3572,
+      "weight": 0.9748,
+      "bag_size": 4,
+      "date": "2022-09-09",
+      "desc": "Book Closure",
+      "text": "Rajesh Exports Limited has informed the Exchange that Register of Members & Share Transfer Books of the Company will remain closed from 24-Sep-2022 to 30-Sep-2022 for the purpose of Dividend.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2021-12",
+      "prob": 0.3453,
+      "weight": 0.8975,
+      "bag_size": 3,
+      "date": "2021-12-03",
+      "desc": "Book Closure",
+      "text": "Rajesh Exports Limited has informed the Exchange that Register of Members & Share Transfer Books of the Company will remain closed from 17-Dec-2021 to 25-Dec-2021 for the purpose of Dividend.",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2022-01",
+      "prob": 0.3452,
+      "weight": 0.5,
+      "bag_size": 2,
+      "date": "2022-01-10",
+      "desc": "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-06",
+      "prob": 0.3331,
+      "weight": 1.0,
+      "bag_size": 6,
+      "date": "2021-06-29",
+      "desc": "Trading Window",
+      "text": "Moksh Ornaments Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2023-01",
+      "prob": 0.3309,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2023-01-04",
+      "desc": "Trading Window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-01",
+      "prob": 0.3241,
+      "weight": 0.8899,
+      "bag_size": 3,
+      "date": "2022-01-12",
+      "desc": "Updates",
+      "text": "Akash Infra Projects Limited has informed the Exchange regarding 'Receipt of work order'.",
+      "category": "corporate_update"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-12",
+      "prob": 0.2995,
+      "weight": 1.0,
+      "bag_size": 3,
+      "date": "2021-12-29",
+      "desc": "Trading Window",
+      "text": "Moksh Ornaments Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-06",
+      "prob": 0.2913,
+      "weight": 0.9997,
+      "bag_size": 5,
+      "date": "2021-06-30",
+      "desc": "Trading Window",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2023-03",
+      "prob": 0.2861,
+      "weight": 1.0,
+      "bag_size": 2,
+      "date": "2023-03-31",
+      "desc": "Trading Window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-08",
+      "prob": 0.2804,
+      "weight": 0.9997,
+      "bag_size": 8,
+      "date": "2021-08-19",
+      "desc": "Trading Window",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2021-09",
+      "prob": 0.2732,
+      "weight": 0.9986,
+      "bag_size": 6,
+      "date": "2021-09-24",
+      "desc": "Trading Window",
+      "text": "Moksh Ornaments Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2021-12",
+      "prob": 0.2648,
+      "weight": 1.0,
+      "bag_size": 2,
+      "date": "2021-12-31",
+      "desc": "Trading Window",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-10",
+      "prob": 0.2401,
+      "weight": 0.9617,
+      "bag_size": 7,
+      "date": "2022-10-04",
+      "desc": "Closure of trading window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-03",
+      "prob": 0.2187,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-03-31",
+      "desc": "Closure of trading window",
+      "text": "Akash Infra Projects Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-06",
+      "prob": 0.2181,
+      "weight": 0.9998,
+      "bag_size": 6,
+      "date": "2022-06-30",
+      "desc": "Closure of trading window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "AKASH",
+      "isin": "INE737W01013",
+      "month": "2022-06",
+      "prob": 0.21,
+      "weight": 1.0,
+      "bag_size": 2,
+      "date": "2022-06-27",
+      "desc": "Closure of trading window",
+      "text": "Akash Infra Projects Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ONELIFECAP",
+      "isin": "INE912L01015",
+      "month": "2022-03",
+      "prob": 0.1992,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2022-03-31",
+      "desc": "Closure of trading window",
+      "text": "Onelife Capital Advisors Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "ROHLTD",
+      "isin": "INE283H01019",
+      "month": "2022-03",
+      "prob": 0.1981,
+      "weight": 1.0,
+      "bag_size": 3,
+      "date": "2022-03-31",
+      "desc": "Closure of trading window",
+      "text": "Royal Orchid Hotels Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "MOKSH",
+      "isin": "INE514Y01020",
+      "month": "2022-03",
+      "prob": 0.1658,
+      "weight": 1.0,
+      "bag_size": 3,
+      "date": "2022-03-30",
+      "desc": "Closure of trading window",
+      "text": "Moksh Ornaments Limited has informed the Exchange about Closure of trading window",
+      "category": "boilerplate"
+    },
+    {
+      "symbol": "RAJESHEXPO",
+      "isin": "INE343B01030",
+      "month": "2023-02",
+      "prob": 0.1476,
+      "weight": 1.0,
+      "bag_size": 1,
+      "date": "2023-02-22",
+      "desc": "Loss of Share Certificates",
+      "text": "Rajesh Exports Limited has informed the Exchange about Loss of Share Certificates",
+      "category": "boilerplate"
+    }
+  ]
+}

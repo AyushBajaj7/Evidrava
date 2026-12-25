@@ -1,9 +1,10 @@
-"""Sklearn-free India pilot baseline mirroring Luo et al. (PLOS One, Aug 2026).
+"""Sklearn-free India adaptation baseline inspired by Luo et al. (PLOS One, Aug 2026).
 
 Reuses the exact numpy/scipy/catboost evaluation primitives from scripts/reproduce_luo2026_s1.py
 (zero sklearn imports, compatible with Windows 11 Smart App Control).
 
-Evaluates on panel_matched.csv (9-feature India 2-modality set; no Guba social sentiment):
+Evaluates on panel_matched.csv (9 of 15 base-paper features across 2 modalities; no Guba
+social sentiment and short NSE/BSE announcement summaries rather than full filings):
   - Feature sets: Trading (6), Trading + Announcements (9), No-CAR ablation (8)
   - Splits:
       1. 5-seed stratified random 80/20 (mirroring Luo et al. Table 3)
@@ -121,7 +122,7 @@ def compute_shap_chart(df: pd.DataFrame, cols: list[str], out_png: Path) -> dict
 
 
 def main():
-    p = argparse.ArgumentParser(description="Run sklearn-free India replication baselines on panel_matched.csv")
+    p = argparse.ArgumentParser(description="Run sklearn-free India adaptation baselines on panel_matched.csv")
     p.add_argument("--panel", type=Path, default=Path("data/derived/panel_monthly/pilot-v1/panel_matched.csv"))
     p.add_argument("--test-start-month", default="2020-01")
     p.add_argument("--out", type=Path, required=True)
@@ -144,7 +145,7 @@ def main():
         "n_isins": int(df["isin"].nunique()),
         "n_pos_isins": int(df.loc[df["y_in"] == 1, "isin"].nunique()),
         "months_range": [str(df["month"].min()), str(df["month"].max())],
-        "note": "India multi-modality replication baseline (Trading + Announcements; no Guba social sentiment). Grouping uses canonical ISIN to prevent renamed-ticker leakage.",
+        "note": "India 2-modality adaptation of Luo et al. (2026): 9 of 15 features (Trading + short NSE/BSE announcement summaries; excludes 6 Guba social-sentiment features). Grouping uses canonical ISIN to prevent renamed-ticker leakage.",
         "random_5seed_all9": run_5seed(df, FEATURES_ALL_9, seeds, grouped=False),
         "random_5seed_trading6": run_5seed(df, FEATURES_TRADING_6, seeds, grouped=False),
         "random_5seed_no_car8": run_5seed(df, FEATURES_NO_CAR_8, seeds, grouped=False),

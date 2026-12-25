@@ -3,70 +3,423 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Local Evidrava pilot console">
-  <title>Evidrava — Pilot Console</title>
+  <meta name="description" content="Evidrava — Beginner-friendly Indian stock market manipulation risk research dashboard and local pilot console">
+  <title>Evidrava — Indian Market Risk Research</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/upload.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">E</span><div><strong>Evidrava</strong><span>Point-in-time evidence pilot</span></div></div>
-    <div id="connection" class="connection pending" role="status">Connecting locally…</div>
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <div>
+          <strong>Evidrava</strong>
+          <span>Indian Market Risk Research</span>
+        </div>
+      </div>
+
+      <nav class="topnav" role="tablist" aria-label="Main sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="results">Model Results</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="explorer">Red Flags Explorer</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="console">Pilot Console</button>
+      </nav>
+
+      <div class="top-badges">
+        <span class="pill pill-draft" title="Research protocol has not been frozen yet">DRAFT · Research only</span>
+        <div id="connection" class="connection pending" role="status">Connecting…</div>
+      </div>
+    </div>
   </header>
+
   <main>
-    <section class="hero">
-      <p class="eyebrow">LOCAL RESEARCH CONSOLE</p>
-      <h1>Prepare evidence without pretending the research is finished.</h1>
-      <p>This console can check a workbook copy, validate candidate-frame structure and create a deterministic selection manifest only from a truly frozen protocol. It never changes the workbook, awards audit credit, or returns a research PASS.</p>
+    <div class="disclaimer-bar">
+      <strong>Beginner &amp; safety note:</strong> Independent academic project using free public NSE, BSE, and SEBI archives. Not affiliated with SEBI, not live stock advice, and every result remains <code>NOT_EVALUATED</code> for legal certification.
+    </div>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <h1>Can AI spot stock market manipulation in India before it hurts investors?</h1>
+          <p class="hero-lead">
+            Some companies or operators artificially push a stock price up or publish misleading news so everyday investors buy in high and lose money.
+            <strong>Evidrava</strong> tests whether AI can spot those warning signs fairly using free public Indian stock-exchange records — without cheating by peeking at the future.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-goto="results">See How AI Performed</button>
+            <button type="button" class="btn-outline" data-goto="explorer">Explore Real Warning Signs</button>
+          </div>
+        </div>
+        <div class="hero-callout">
+          <span class="callout-tag">TWO-CLOCK FINDING</span>
+          <p class="callout-stat">0 / 17 public</p>
+          <p class="callout-text">
+            At the base paper's <strong>2020-12-31</strong> cutoff, <strong>zero</strong> SEBI orders were public yet (same as China's 2022–2024 CSRC orders). Under real-time labels, <strong>CatBoost loses its advantage</strong> on both countries (India 50-split: <strong>0.543 vs 0.640</strong>; China 50-split tie: <strong>0.664 vs 0.651</strong>).
+          </p>
+          <div class="callout-mini">
+            <span><strong>9 of 15</strong> features · Indian adaptation (short summaries, no forum data)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="overview-kpis" class="kpi-grid" aria-live="polite"></div>
+
+      <div class="block-header">
+        <div>
+          <h2>Three simple steps — from SEBI orders to fair risk scores</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="info-card">
+          <span class="step-num">1</span>
+          <h3>Collect free official data</h3>
+          <p>We download daily Indian stock prices (<strong>Bhavcopy</strong>), shareholding files, corporate announcements, and verified <strong>SEBI enforcement orders</strong> from Jul 2015 to Mar 2023.</p>
+          <span class="chip chip-green">₹0 cost · Official NSE/BSE/SEBI</span>
+        </article>
+        <article class="info-card">
+          <span class="step-num">2</span>
+          <h3>Pair each case with 5 look-alikes</h3>
+          <p>For every manipulated month, we pick <strong>5 clean peer companies</strong> of the exact same size and industry in the same month — just like a fair apples-to-apples comparison.</p>
+          <span class="chip chip-blue">1:5 matched · Size balance 0.004</span>
+        </article>
+        <article class="info-card">
+          <span class="step-num">3</span>
+          <h3>Test AI fairly (Two-Clock!)</h3>
+          <p>We test standard random splits, strict <strong>50-split Unseen-Company Tests</strong>, separate <strong>trade vs. disclosure labels</strong>, and a <strong>Two-Clock Public-Order Test</strong> using verified SEBI order dates.</p>
+          <span class="chip chip-amber">0% overlap · Public labels only</span>
+        </article>
+      </div>
+
+      <div class="block-header">
+        <div>
+          <h2>The 17 SEBI-ordered Indian companies studied</h2>
+          <p class="section-sub">Click any company with 2021–2023 test alerts to inspect what the AI flagged in the Red Flags Explorer.</p>
+        </div>
+        <div class="filter-pills" id="case-filters">
+          <button type="button" class="filter-chip active" data-case-filter="all">All (17)</button>
+          <button type="button" class="filter-chip" data-case-filter="trade">Trading manipulation</button>
+          <button type="button" class="filter-chip" data-case-filter="info">Misleading disclosures</button>
+        </div>
+      </div>
+      <div id="cases-grid" class="cases-grid"></div>
+
+      <div class="block-header">
+        <div>
+          <h2>Stock-market terms explained in plain English</h2>
+        </div>
+      </div>
+      <div class="glossary-grid">
+        <details class="glossary-card" open>
+          <summary>What is stock market manipulation?</summary>
+          <p>Tricking buyers or sellers into paying an unfair price — for example, inflating a stock's price with fake trading volume (<strong>pump-and-dump</strong>) or publishing misleading financial results so shares look healthier than they are.</p>
+        </details>
+        <details class="glossary-card">
+          <summary>Who is SEBI?</summary>
+          <p>The <strong>Securities and Exchange Board of India</strong> — India's stock-market referee. SEBI investigates fraud and publishes official penalty/interim orders naming the companies, dates, and rules broken.</p>
+        </details>
+        <details class="glossary-card">
+          <summary>What is a Bhavcopy?</summary>
+          <p>The official end-of-day Excel/CSV price sheet published free by NSE every evening, listing open, high, low, close, volume, and total value traded for every stock.</p>
+        </details>
+        <details class="glossary-card">
+          <summary>What is "hindsight leakage" (why normal tests cheat)?</summary>
+          <p>Imagine giving a student tomorrow's exam answers while studying. If the same company appears in both training and testing, AI just memorizes <em>"Company X is bad"</em> instead of learning real fraud behavior.</p>
+        </details>
+        <details class="glossary-card">
+          <summary>What does AUC (e.g., 0.734) mean?</summary>
+          <p>If you pick one manipulated month and one clean month, AUC is the chance AI ranks the manipulated one higher. <strong>0.50 = random coin flip</strong>, <strong>0.73 = solid signal</strong>, <strong>1.00 = perfect</strong>.</p>
+        </details>
+        <details class="glossary-card">
+          <summary>What does Recall@10% mean?</summary>
+          <p>Investigators can't read every company every month. If they only check the <strong>top 10% highest-risk alerts</strong>, Recall@10% tells you what fraction of real manipulation cases they still catch.</p>
+        </details>
+      </div>
     </section>
 
-    <section aria-labelledby="status-title">
-      <div class="section-heading"><div><p class="eyebrow">CURRENT STATE</p><h2 id="status-title">Pilot status</h2></div><button id="refresh-status" class="secondary">Refresh status</button></div>
+    <!-- ==================== TAB 2: MODEL RESULTS ==================== -->
+    <section id="tab-results" class="tab-panel" role="tabpanel">
+      <div class="block-header">
+        <div>
+          <h2>How accurately did each AI model catch manipulation?</h2>
+          <p class="section-sub">Switch between the three test modes below — watch how scores change when the test gets realistic.</p>
+        </div>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Evaluation mode">
+        <button type="button" class="seg-btn" data-split="random">Standard Test (Random)</button>
+        <button type="button" class="seg-btn active" data-split="grouped">Fair Test (Unseen Companies)</button>
+        <button type="button" class="seg-btn" data-split="chrono">Forward Test (2021–2023)</button>
+      </div>
+
+      <div id="split-verdict" class="verdict-banner"></div>
+
+      <div class="two-col">
+        <article class="panel-card">
+          <div class="card-head">
+            <h3>Ranking accuracy (AUC)</h3>
+            <span class="badge-soft">0.50 = coin flip</span>
+          </div>
+          <div id="chart-auc" class="svg-chart"></div>
+        </article>
+
+        <article class="panel-card">
+          <div class="card-head">
+            <h3>Top 10% catch rate (Recall@10%)</h3>
+            <span class="badge-soft">Higher is better</span>
+          </div>
+          <div id="chart-r10" class="svg-chart"></div>
+        </article>
+      </div>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>Detailed metrics table</h3>
+          <span id="split-overlap-pill" class="chip chip-amber">0% issuer overlap</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model (Plain English)</th>
+                <th>AUC</th>
+                <th>PR-AUC (Imbalance Score)</th>
+                <th>Caught in Top 10%</th>
+                <th>Caught in Top 20%</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>What signals mattered most? (SHAP)</h3>
+          <span id="shap-share-badge" class="badge-soft">Trading vs Text</span>
+        </div>
+        <p class="field-help">Shows how strongly each trading or announcement clue drove CatBoost's risk score on the India dataset.</p>
+        <div id="shap-bars" class="bar-list"></div>
+      </article>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>China Base Paper vs. India Adaptation (9 of 15 features)</h3>
+          <span class="badge-soft">Cross-country · 50-split CIs</span>
+        </div>
+        <p class="field-help">In <strong>both</strong> countries, CatBoost beats Logit on random splits — yet <strong>loses its advantage</strong> once company overlap is removed. On China (50 splits), CatBoost and Logit tie (<strong>0.664 vs. 0.651</strong>, p = 0.72). Our Indian run is an <strong>adaptation</strong> using 9 of 15 features and short announcement summaries.</p>
+        <div id="china-india-table" class="table-wrap"></div>
+      </article>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>50-Split Confidence Intervals &amp; Label-Type Breakdown</h3>
+          <span class="chip chip-amber">Mixed labels disclosed</span>
+        </div>
+        <p class="field-help">
+          Because <code>expanded-v2</code> has only <strong>17</strong> violating issuers, 5-seed splits have wide spread (<code>±0.17</code>). Below are <strong>50 repeated splits</strong> with Nadeau–Bengio corrected 95% CIs, plus separate Leave-One-Positive-Issuer-Out (LOPO) metrics for <strong>financial/disclosure violations (305 mo / 11 cos)</strong> vs. <strong>trade-based manipulation (85 mo / 6 cos)</strong>. Note: <code>INDUSINDBK</code> (1 row) was disposed of on PDF p. 33.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dataset / Split (Overlap)</th>
+                <th class="num">Logit AUC (p2.5–97.5)</th>
+                <th class="num">CatBoost AUC (p2.5–97.5)</th>
+                <th class="num">Δ(CB − Lg) NB 95% CI</th>
+                <th class="num">p_NB (win%)</th>
+              </tr>
+            </thead>
+            <tbody id="ci-summary-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap mt-20">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>India Violation Type (LOPO, 0% overlap)</th>
+                <th class="num">Cos / Mos</th>
+                <th class="num">Logit AUC (PR)</th>
+                <th class="num">Logit Top 20%</th>
+                <th class="num">CatBoost AUC (PR)</th>
+                <th class="num">CatBoost Top 20%</th>
+              </tr>
+            </thead>
+            <tbody id="vtype-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>Two-Clock Test: Public SEBI Order Dates Only</h3>
+          <span class="chip chip-green">Core novelty</span>
+        </div>
+        <p class="field-help">
+          Luo et al. (2026) trains Table 8 on 2015–2020 months using CSRC penalties announced in <strong>2022–2024</strong> (<strong>0%</strong> public in 2020). Using PDF-verified SEBI order dates (<code>19/19</code> matched), India has the exact same problem: <strong>0/17</strong> orders public on <code>2020-12-31</code>. When unannounced future violators sit inside the live <code>y = 0</code> pool, <strong>CatBoost collapses</strong> while <strong>Logit barely moves</strong>.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cutoff Date</th>
+                <th class="num">Public Orders (/ 17)</th>
+                <th class="num">Pre-Cutoff Labels Public</th>
+                <th class="num">Share Public</th>
+              </tr>
+            </thead>
+            <tbody id="two-clock-avail-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap mt-20">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order-Discovery Cutoff (Public → Future)</th>
+                <th class="num">Censored Logit AUC</th>
+                <th class="num">Real-Time (PU) Logit AUC</th>
+                <th class="num">Censored CB AUC</th>
+                <th class="num">Real-Time (PU) CB AUC</th>
+              </tr>
+            </thead>
+            <tbody id="two-clock-disc-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card mt-20">
+        <div class="card-head">
+          <h3>Phase 5 improvements: what actually helped?</h3>
+          <span class="chip chip-green">Controlled ablations</span>
+        </div>
+        <p class="field-help">
+          We tested fixes for three real flaws: replacing unbounded multi-year returns with fair 6- or 12-month windows (<strong>CAR_6m / CAR_12m</strong>), stripping <strong>30.2% routine boilerplate</strong> (Trading Window, Reg 74(5)), and adding India-specific surveillance signals (<strong>BE/BZ series</strong>, <strong>1.60×</strong> more common during violations).
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Unseen-Co Logit PR-AUC</th>
+                <th>Unseen-Co Logit Top 10%</th>
+                <th>2021–23 Logit Top 10%</th>
+                <th>2021–23 CatBoost Top 10%</th>
+              </tr>
+            </thead>
+            <tbody id="ablation-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: RED FLAGS EXPLORER ==================== -->
+    <section id="tab-explorer" class="tab-panel" role="tabpanel">
+      <div class="block-header">
+        <div>
+          <h2>Which company announcements did the AI pay attention to?</h2>
+          <p class="section-sub">Inspect all 78 manipulated test-period firm–months where FinBERT+MIL picked the single announcement it considered most important.</p>
+        </div>
+      </div>
+
+      <div id="explorer-stats" class="kpi-grid kpi-compact"></div>
+
+      <div class="panel-card">
+        <div class="explorer-toolbar">
+          <input id="explorer-search" class="search-input" type="search" placeholder="Search stock (e.g., ONELIFECAP, MOKSH) or keyword (resignation, trading window, price movement)…">
+          <div class="filter-pills" id="explorer-filters">
+            <button type="button" class="filter-chip active" data-exp-filter="all">All</button>
+            <button type="button" class="filter-chip" data-exp-filter="governance">Real Warning Signs</button>
+            <button type="button" class="filter-chip" data-exp-filter="expost_alert">Exchange Alerts (After Spike)</button>
+            <button type="button" class="filter-chip" data-exp-filter="boilerplate">Routine Boilerplate</button>
+            <button type="button" class="filter-chip" data-exp-filter="corporate_update">Other Updates</button>
+          </div>
+        </div>
+        <p id="explorer-count" class="field-help"></p>
+        <div id="explorer-list" class="alert-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PILOT CONSOLE (100% PRESERVED) ==================== -->
+    <section id="tab-console" class="tab-panel" role="tabpanel">
+      <div class="block-header">
+        <div>
+          <h2>Check workbooks, frames, and screening progress locally</h2>
+          <p class="section-sub">Every check runs read-only on this computer (<code>127.0.0.1</code>). Nothing leaves your machine and no workbook is ever overwritten.</p>
+        </div>
+        <button id="refresh-status" class="btn-outline">Refresh status</button>
+      </div>
+
       <div id="status-cards" class="status-grid" aria-live="polite"></div>
-    </section>
 
-    <section class="workspace" aria-labelledby="workbook-title">
-      <div class="workspace-heading"><div><p class="eyebrow">STEP A</p><h2 id="workbook-title">Workbook preparation check</h2></div><span class="safety-label">Temporary upload</span></div>
-      <p class="guide">Choose a copy of the supported v3.3 registry workbook. Its bytes are checked in a temporary local directory and are not saved to the project. Formula results are not recalculated.</p>
-      <label for="workbook-file">Registry workbook (.xlsx, maximum 20 MB)</label>
-      <input id="workbook-file" class="file-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="workbook-help">
-      <p id="workbook-help" class="field-help">The browser sends workbook bytes, not a filesystem path. Results remain validation-only and <code>NOT_EVALUATED</code>.</p>
-      <details class="advanced-options">
-        <summary>Optional session calendar and selection manifest</summary>
-        <p class="field-help">Use these only for a real frozen workbook. They are checked temporarily with the uploaded workbook and are not stored in the project.</p>
-        <label for="sessions-csv">Session calendar CSV</label>
-        <textarea id="sessions-csv" spellcheck="false" placeholder="date&#10;2026-01-02"></textarea>
-        <label for="selection-manifest-json">Selection manifest JSON</label>
-        <textarea id="selection-manifest-json" spellcheck="false" placeholder='{"selected_matter_ids":["M001","M002"]}'></textarea>
-      </details>
-      <div class="actions"><button id="check-workbook">Check selected workbook</button></div>
-    </section>
+      <div class="two-col mt-20">
+        <article class="workspace">
+          <div class="workspace-heading">
+            <h2 id="workbook-title">Step A · Workbook preparation check</h2>
+            <span class="safety-label">Temporary upload</span>
+          </div>
+          <p class="guide">Choose a copy of the v3.3 SEBI registry workbook to verify IDs, dates, page numbers, and evidence links. Formulas are not recalculated.</p>
+          <label for="workbook-file">Registry workbook (.xlsx, max 20 MB)</label>
+          <input id="workbook-file" class="file-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="workbook-help">
+          <p id="workbook-help" class="field-help">Results remain validation-only and <code>NOT_EVALUATED</code>.</p>
+          <details class="advanced-options">
+            <summary>Optional session calendar and selection manifest</summary>
+            <p class="field-help">Checked temporarily only for a genuinely frozen workbook.</p>
+            <label for="sessions-csv">Session calendar CSV</label>
+            <textarea id="sessions-csv" spellcheck="false" placeholder="date&#10;2026-01-02"></textarea>
+            <label for="selection-manifest-json">Selection manifest JSON</label>
+            <textarea id="selection-manifest-json" spellcheck="false" placeholder='{"selected_matter_ids":["M001","M002"]}'></textarea>
+          </details>
+          <div class="actions"><button id="check-workbook" class="btn-primary">Check selected workbook</button></div>
+        </article>
 
-    <section class="workspace" aria-labelledby="frame-title">
-      <div class="workspace-heading"><div><p class="eyebrow">STEP B</p><h2 id="frame-title">Candidate-frame check</h2></div><span class="safety-label">No study draw</span></div>
-      <p class="guide">Paste a real, reconciled frame only after screening and scope work. This check verifies format, group integrity and stated reasons—not the truth of an eligibility decision.</p>
-      <label for="frame-csv">Candidate frame CSV</label>
-      <textarea id="frame-csv" spellcheck="false" aria-describedby="frame-help"></textarea>
-      <p id="frame-help" class="field-help">Required columns: matter ID, related-matter group, eligibility status, and eligibility reason.</p>
-      <div class="actions"><button id="check-frame">Validate frame</button><button id="load-templates" class="secondary">Restore DRAFT templates</button></div>
-    </section>
+        <article class="workspace">
+          <div class="workspace-heading">
+            <h2 id="frame-title">Step B · Candidate-frame check</h2>
+            <span class="safety-label">No study draw</span>
+          </div>
+          <p class="guide">Paste a candidate-frame CSV to verify column names, unique IDs, related-matter groups, and stated eligibility reasons.</p>
+          <label for="frame-csv">Candidate frame CSV</label>
+          <textarea id="frame-csv" spellcheck="false" aria-describedby="frame-help"></textarea>
+          <p id="frame-help" class="field-help">Required columns: matter ID, related-matter group, eligibility status, and reason.</p>
+          <div class="actions">
+            <button id="check-frame" class="btn-primary">Validate frame</button>
+            <button id="load-templates" class="btn-outline">Restore DRAFT templates</button>
+          </div>
+        </article>
+      </div>
 
-    <section class="workspace" aria-labelledby="draw-title">
-      <div class="workspace-heading"><div><p class="eyebrow">STEP C</p><h2 id="draw-title">Frozen-protocol draw</h2></div><span class="safety-label">Whole groups only</span></div>
-      <p class="guide">The protocol must already be genuinely frozen and bind the exact SHA-256 of the CSV above. A DRAFT protocol, altered frame, or unreachable target is rejected.</p>
-      <label for="protocol-json">Frozen protocol JSON</label>
-      <textarea id="protocol-json" spellcheck="false" aria-describedby="protocol-help"></textarea>
-      <p id="protocol-help" class="field-help">The supplied template stays DRAFT until you make and record the real research decisions offline.</p>
-      <div class="actions"><button id="draw-sample">Create selection manifest</button><button id="download-manifest" class="secondary" disabled>Download last manifest</button></div>
-    </section>
+      <article class="workspace">
+        <div class="workspace-heading">
+          <h2 id="draw-title">Step C · Frozen-protocol draw</h2>
+          <span class="safety-label">Whole groups only</span>
+        </div>
+        <p class="guide">Creates a reproducible, whole-group selection manifest only after a protocol is genuinely marked <code>FROZEN</code> and bound to the exact SHA-256 hash of the frame above.</p>
+        <label for="protocol-json">Frozen protocol JSON</label>
+        <textarea id="protocol-json" spellcheck="false" aria-describedby="protocol-help"></textarea>
+        <p id="protocol-help" class="field-help">DRAFT templates are intentionally rejected until real research decisions are finalized offline.</p>
+        <div class="actions">
+          <button id="draw-sample" class="btn-primary">Create selection manifest</button>
+          <button id="download-manifest" class="btn-outline" disabled>Download last manifest</button>
+        </div>
+      </article>
 
-    <section class="results" aria-labelledby="result-title">
-      <div class="section-heading"><div><p class="eyebrow">LOCAL RESPONSE</p><h2 id="result-title">Result</h2></div><span id="result-status" class="safety-label">Waiting</span></div>
-      <p id="result-summary" class="guide">Status and validation results will appear here. Every result remains <code>NOT_EVALUATED</code> for research.</p>
-      <pre id="result-json" aria-live="polite">{}</pre>
+      <article class="results" aria-labelledby="result-title">
+        <div class="section-heading">
+          <h2 id="result-title">Local response</h2>
+          <span id="result-status" class="safety-label">Waiting</span>
+        </div>
+        <p id="result-summary" class="guide">Status and validation results will appear here. Every result remains <code>NOT_EVALUATED</code> for research.</p>
+        <pre id="result-json" aria-live="polite">{}</pre>
+      </article>
     </section>
   </main>
-  <footer>Local-only tool · Evidence preparation is not independent audit · No research decision is calculated here</footer>
+
+  <footer>
+    Evidrava · Independent academic research prototype (₹0 budget, public NSE/BSE/SEBI archives) · Not SEBI-affiliated · Not investment advice · Protocol: <code>DRAFT</code> / <code>NOT_EVALUATED</code>
+  </footer>
+
   <script src="/config.js"></script>
   <script src="/app.js"></script>
 </body>

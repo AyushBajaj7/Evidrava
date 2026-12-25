@@ -1,34 +1,49 @@
 .file-input {
   display: block;
   width: 100%;
-  padding: 13px;
-  border: 1px dashed #9ab6b7;
-  border-radius: 12px;
-  background: #fbfdfd;
-  color: #183847;
-  font: 14px/1.45 inherit;
+  padding: 14px 16px;
+  border: 2px dashed rgba(47, 111, 196, 0.34);
+  border-radius: 16px;
+  background: #e6edf7;
+  color: #1d2940;
+  font: 13.5px/1.45 inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 4px 4px 9px rgba(132, 150, 184, 0.24),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+  transition: background 0.16s ease, border-color 0.16s ease;
 }
 
-.file-input:focus {
-  outline: 3px solid #b9e5e2;
-  border-color: #006d77;
+.file-input:hover {
+  border-color: #2f6fc4;
+  background: #dfebfc;
+}
+
+.file-input:focus-visible {
+  outline: 3px solid rgba(47, 111, 196, 0.45);
+  outline-offset: 2px;
 }
 
 .advanced-options {
-  margin-top: 18px;
-  padding: 0 14px 14px;
-  border: 1px solid #d9e5e5;
-  border-radius: 12px;
-  background: #f9fcfc;
+  margin-top: 16px;
+  padding: 0 16px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: #edf2fa;
+  box-shadow:
+    inset 3px 3px 7px rgba(132, 150, 184, 0.20),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.88);
 }
 
 .advanced-options summary {
-  padding: 14px 0 0;
+  padding: 13px 0 0;
   cursor: pointer;
-  color: #21434e;
+  color: #1d2940;
   font-weight: 800;
+  font-size: 13px;
 }
 
 .advanced-options textarea {
-  min-height: 96px;
+  min-height: 92px;
 }

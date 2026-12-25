@@ -1,8 +1,8 @@
-# Base Paper Replication Specification: Luo et al. (PLOS One, Aug 2026)
+# Base Paper Reproduction (China S1) & Indian Adaptation (9 Features): Luo et al. (PLOS One, Aug 2026)
 
 **Base Paper:** Yuting Luo, Jian Zhang, Changlu Zhang, and Zhichao Ma (2026). *"Risk assessment of stock market manipulation through the fusion of multi-source textual and trading data: Evidence from China's A-share market."* *PLOS One* 21(8): e0343442. Published August 7, 2026. DOI: [`10.1371/journal.pone.0343442`](https://doi.org/10.1371/journal.pone.0343442) · PMID: `42566414` · PMCID: `PMC13450784`.
 
-> **Scope notice:** This document covers **Phase 0–4 faithful replication** of the base paper on free Indian market data. Proposed point-in-time improvements, hindsight-leakage audits (Hypothesis H1), group-preserving splits, and novelty features are intentionally deferred to a later phase after the baseline snapshot is frozen. Research decision status in Evidrava core remains `NOT_EVALUATED` and protocol remains `DRAFT`.
+> **Scope & wording notice:** Phases 0–1 reproduce the numerical models on China's released S1 Excel table (`15` features; announcement texts unavailable). Phases 2–4 build an **Indian market adaptation** — **`9` of `15` features** (no Eastmoney Guba retail-forum features) using **short NSE/BSE announcement summaries** rather than full corporate filings. For the **Two-Clock point-in-time label-availability test, 50-split Nadeau–Bengio CIs, and `trade_based` vs. `info_financial` violation breakdown**, see [`docs/two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md). Research decision status in Evidrava core remains `NOT_EVALUATED` and protocol remains `DRAFT`.
 
 ---
 
@@ -127,11 +127,11 @@ On S1 Data (`90` positive stocks averaging `5.51` violating months each, max `51
 - In the paper's random 80/20 firm–month split, **90.36%** of positive test stocks **already appeared as positives in training**.
 - When split strictly **grouped by stock symbol** (zero same-stock leakage across train/test):
   - **Logit (grouped 5-seed):** AUC `0.6495 ± 0.0523`, PR-AUC `0.2979 ± 0.1408`, R@10% `0.2000 ± 0.1425`, R@20% `0.3691 ± 0.1115`
-  - **CatBoost (grouped 5-seed):** AUC `0.6418 ± 0.0497` (`−0.1229`), PR-AUC `0.2830 ± 0.1306` (`−0.1973`, **−41%**), R@10% `0.1969 ± 0.1123`, R@20% `0.3261 ± 0.1069` — **CatBoost drops below Logit once same-stock leakage is removed.**
+  - **CatBoost (grouped 5-seed):** AUC `0.6418 ± 0.0497` (`−0.1229`), PR-AUC `0.2830 ± 0.1306` (`−0.1973`, **−41%**), R@10% `0.1969 ± 0.1123`, R@20% `0.3261 ± 0.1069` — **CatBoost loses its advantage** once same-stock leakage is removed (a statistical tie with `Logit`, confirmed across `50` splits in [`two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md): `0.6635` vs. `0.6514`, `p_NB = 0.72`).
 
 ---
 
-## 6. Phase 3 India Pilot Replication (`pilot-v2`, Completed 2026-12-22)
+## 6. Phase 3 India Pilot Adaptation (`pilot-v2`, Completed 2026-12-22)
 
 **Pipeline:** [`scripts/fetch_nse_bhavcopy.py`](../scripts/fetch_nse_bhavcopy.py) → [`scripts/enrich_india_metadata.py`](../scripts/enrich_india_metadata.py) → [`scripts/fetch_announcements.py`](../scripts/fetch_announcements.py) → [`scripts/build_indian_panel.py`](../scripts/build_indian_panel.py) → [`scripts/run_india_baseline.py`](../scripts/run_india_baseline.py).
 
@@ -197,10 +197,10 @@ Expanded SEBI enforcement discovery across **`1,776` WTM (`smid=2`, `2019–2026
 | Random 80/20 (5-seed, trading 6) | Logit / CatBoost | 0.7653 / 0.8153 | 0.4051 / 0.4964 | 0.2889 / 0.3429 | 0.5206 / 0.5651 | Trading-only |
 | Random 80/20 (5-seed, no `CAR`, 8) | Logit / CatBoost | 0.6760 / 0.6872 | 0.3404 / 0.3146 | 0.2381 / 0.2127 | 0.4000 / 0.3556 | CatBoost PR-AUC **`−37.6%`** |
 | **Grouped-by-ISIN (5-seed, all 9)** | **Logit** | **0.6439 ± 0.1349** | **0.2738 ± 0.1675** | **0.2401 ± 0.1491** | **0.3605 ± 0.1960** | **`0%` issuer overlap** |
-| **Grouped-by-ISIN (5-seed, all 9)** | **CatBoost** | **0.5758 ± 0.1462** | **0.1961 ± 0.1003** | **0.1719 ± 0.1552** | **0.2911 ± 0.1790** | **`−61.1%` PR-AUC; below Logit** |
+| **Grouped-by-ISIN (5-seed, all 9)** | **CatBoost** | **0.5758 ± 0.1462** | **0.1961 ± 0.1003** | **0.1719 ± 0.1552** | **0.2911 ± 0.1790** | **`−61.1%` PR-AUC; loses advantage** |
 | Chronological (`2020-01+`, 378 / 63 pos) | Logit / CatBoost | 0.6893 / 0.6795 | 0.2848 / 0.3453 | 0.1905 / 0.2381 | 0.3968 / 0.4286 | `4/8` test ISINs in train |
 
-- **Cross-country replication finding:** On **both** China S1 (`Luo et al. 2026`, `n = 2,943`, `90` positive stocks) and India `expanded-v1` (`n = 1,878`, `15` positive ISINs), `CatBoost` substantially beats `Logit` under random firm–month splits (`+0.107` / `+0.053` AUC), yet **collapses below `Logit` once issuer overlap is eliminated** — China grouped AUC **`0.6418` vs. `0.6495`**, India grouped AUC **`0.5758` vs. `0.6439`**.
+- **Cross-country finding (revised with 50-split CIs):** On **both** China S1 (`n = 2,943`, `90` positive stocks) and India `expanded-v1` (`n = 1,878`, `15` positive ISINs), `CatBoost` clearly beats `Logit` under random firm–month splits, yet **loses its advantage once issuer overlap is eliminated** — on China `50`-split grouped CV, `CatBoost` (`0.6635`) and `Logit` (`0.6514`) are a statistical tie (`p_NB = 0.72`). See [`two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md).
 - **SHAP shares (`expanded-v1` CatBoost):** **`0.1921` Announcement / `0.8079` Market trading** (`CAR` dominates at `0.9306`, >2× #2 `TR` at `0.4226`, followed by `Vol` `0.3492`, `Tra/Cir_Market_Cap` `0.3243`, `ann_sent` `0.2272`, `ann_fog` `0.1580`, `ann_cnt` `0.1422`, `Mretwd` `0.1078`, `MCCR` `0.0834`).
 - **Remaining limitations:** `15` positive ISINs still gives wide grouped-CV std (`±0.14`); `248/313` positive months are `info_financial_pfutp` vs. `65` `trade_based_pfutp`; `human_independent_audit` remains `PENDING`; core protocol remains `DRAFT` / `NOT_EVALUATED`.
 
@@ -210,7 +210,7 @@ Expanded SEBI enforcement discovery across **`1,776` WTM (`smid=2`, `2019–2026
 
 Because Windows 11 Smart App Control blocks unsigned local `.pyd` files (`scikit-learn` / `shap`), Phase 4 runs cleanly on a free **Google Colab T4 GPU** (or Kaggle GPU) with zero Windows Security changes.
 
-- **Notebook:** [`notebooks/phase4_bert_mil_fusion.ipynb`](../notebooks/phase4_bert_mil_fusion.ipynb) — faithful implementation of Luo et al. (2026) Eqs. (3)–(7): frozen `ProsusAI/finbert` (toggleable to `roberta-base`) `[CLS]` (`768`-dim) + attention-based MIL (`attn_dim = 128`) + structured branch (`Linear(9 → 64) → ReLU`) + fusion head (`Linear(832 → 128) → ReLU → Linear(128 → 1)`), `AdamW(lr=2e-3)`, `20` epochs, `BCEWithLogitsLoss(pos_weight=n_neg/n_pos)`. Compares `Logit`, `CatBoost`, `BERT+MIL`, and `BERT+MIL+MLP` across 5-seed random 80/20, 5-seed canonical-ISIN grouped 80/20, and chronological `2020-01+`, exporting `phase4_results.json`, `phase4_comparison.png`, and `attention_examples.csv`.
+- **Notebook:** [`notebooks/phase4_bert_mil_fusion.ipynb`](../notebooks/phase4_bert_mil_fusion.ipynb) — adaptation of Luo et al. (2026) Eqs. (3)–(7) to `9` Indian features + short announcement summaries: frozen `ProsusAI/finbert` (toggleable to `roberta-base`) `[CLS]` (`768`-dim) + attention-based MIL (`attn_dim = 128`) + structured branch (`Linear(9 → 64) → ReLU`) + fusion head (`Linear(832 → 128) → ReLU → Linear(128 → 1)`), `AdamW(lr=2e-3)`, `20` epochs, `BCEWithLogitsLoss(pos_weight=n_neg/n_pos)`. Compares `Logit`, `CatBoost`, `BERT+MIL`, and `BERT+MIL+MLP` across 5-seed random 80/20, 5-seed canonical-ISIN grouped 80/20, and chronological `2020-01+`, exporting `phase4_results.json`, `phase4_comparison.png`, and `attention_examples.csv`.
 - **Bundle exporter:** [`scripts/export_phase4_bundle.py`](../scripts/export_phase4_bundle.py) (`--zip` produces `data/derived/phase4_bundle/expanded-v1.zip`, `463,879` bytes, gitignored, SHA-256 verified inside the notebook: `1,878` matched firm–months, `1,585` with text = `84.4%`, `6,113` deduplicated non-periodic announcements, max bag size = `24`).
 - **Quickstart:**
   1. Open `notebooks/phase4_bert_mil_fusion.ipynb` in Google Colab (Runtime → Change runtime type → **T4 GPU**), run all cells, and upload `data/derived/phase4_bundle/expanded-v1.zip` when prompted.
@@ -236,11 +236,12 @@ Extended NSE Bhavcopy, `ind_close_all`, and Shareholding Pattern downloads throu
 | Random 80/20 (5-seed, trading 6) | Logit / CatBoost | 0.7290 / 0.7971 | 0.3270 / 0.4569 | 0.2154 / 0.2923 | 0.4359 / 0.4897 | Trading-only |
 | Random 80/20 (5-seed, no `CAR`, 8) | Logit / CatBoost | 0.6387 / 0.6863 | 0.2932 / 0.3424 | 0.2282 / 0.2256 | 0.3641 / 0.3846 | CatBoost PR-AUC **`−24.9%`** |
 | **Grouped-by-ISIN (5-seed, all 9)** | **Logit** | **0.7338 ± 0.1279** | **0.3623 ± 0.1381** | **0.3124 ± 0.2473** | **0.4627 ± 0.2758** | **`0%` issuer overlap** |
-| **Grouped-by-ISIN (5-seed, all 9)** | **CatBoost** | **0.6510 ± 0.1690** | **0.2690 ± 0.1246** | **0.2267 ± 0.1871** | **0.3730 ± 0.2426** | **`−0.083` AUC below Logit** |
+| **Grouped-by-ISIN (5-seed, all 9)** | **CatBoost** | **0.6510 ± 0.1690** | **0.2690 ± 0.1246** | **0.2267 ± 0.1871** | **0.3730 ± 0.2426** | **Wide `±0.17` SD; see 50-split CI** |
 | Chronological (`2021-01+`, 552 / 92 pos) | Logit / CatBoost | 0.6531 / 0.6484 | 0.2077 / 0.2349 | 0.0326 / 0.0978 | 0.2283 / 0.2500 | `4/7` test ISINs in train |
 
 - **SHAP shares (`expanded-v2` CatBoost):** **`0.2193` Announcement / `0.7807` Market trading** (`CAR` `0.8219`, `TR` `0.4247`, `Vol` `0.3407`, `Tra/Cir_Market_Cap` `0.3193`, `ann_sent` `0.2315`, `ann_cnt` `0.1847`, `ann_fog` `0.1584`, `MCCR` `0.0820`, `Mretwd` `0.0570`).
-- **Consistent 3-dataset finding:** Across China S1 (`n = 2,943`), India `expanded-v1` (`n = 1,878`), and India `expanded-v2` (`n = 2,340`), **`CatBoost` beats `Logit` on random firm–month splits (`+0.053` to `+0.107` AUC), yet falls below `Logit` once issuer overlap is removed** (`−0.008`, `−0.068`, and `−0.083` AUC) — and also dips slightly below `Logit` on both forward chronological India splits (`2020-01+` and `2021-01+`).
+- **Consistent 3-dataset finding (revised with 50-split CIs):** Across China S1 (`n = 2,943`), India `expanded-v1` (`n = 1,878`), and India `expanded-v2` (`n = 2,340`), **`CatBoost` clearly beats `Logit` on random firm–month splits, yet loses its advantage once issuer overlap is removed.** On China S1 (`50` splits), grouped `CatBoost` (`0.6635`) and `Logit` (`0.6514`) are a statistical tie (`p_NB = 0.72`). On India `expanded-v2` (`50` splits), `CatBoost` scores lower (`0.5426` vs. `0.6403`, `p_NB = 0.0498`, wide spread `[0.25..0.84]`). See [`two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md).
+- **Violation-type & `INDUSINDBK` disclosure:** In `expanded-v2`, `305/390` (`78.2%`) positive months are `info_financial_pfutp` (`11` ISINs) vs. `85/390` (`21.8%`) `trade_based_pfutp` (`6` ISINs). `NSE-ORD-015` (`INDUSINDBK`, `1` row) was disposed of on PDF p. 33 and flagged for exclusion in `expanded-v3`.
 
 ---
 
@@ -273,4 +274,4 @@ Full explained report, per-fold breakdown, embedded comparison chart, and attent
    - *Genuine risk signals surfaced:* `ONELIFECAP 2021-11` (`p=0.7971, w=0.972`: `"Circulation of unsolicited messages"`), `ONELIFECAP 2022-07` (`p=0.7009, w=0.795`: MD resignation), `ONELIFECAP 2021-08` (`p=0.5544, w=0.995`: auditor change), `RAJESHEXPO 2022-12` (`p=0.6038, w=1.000`: MD resignation), `MOKSH 2022-01` (`p=0.6787`: price movement), `AKASH 2022-07` (`p=0.7098`: price movement), `RAJESHEXPO 2022-01` (`p=0.4736`: spurt in volume).
    - *Two concrete targets for Phase 5 novelty experiments:* (a) **Boilerplate / entity-name leakage** (every summary starts with `"<Company Name> has informed..."`; routine `Trading Window` closures dominate `22/78` top-attended slots); (b) **Ex-post exchange-query contamination** (`Price movement` / `Spurt in Volume` / `unsolicited messages` filings react *after* abnormal trading, motivating a strict point-in-time ablation).
 
-> **Milestone status:** Phases 0–4 of the **faithful Luo et al. (2026) baseline replication** are now **complete** across China S1 (`n = 2,943`) and India `expanded-v2` (`n = 2,340`, all 4 model families). Evidrava's core protocol remains `DRAFT` and research decision remains `NOT_EVALUATED`.
+> **Milestone status:** Phases 0–1 (China S1 numerical reproduction, `n = 2,943`), Phases 2–4 (**Indian 9-feature adaptation**, `n = 2,340`, all 4 model families), Phase 5 ablations, **50-split grouped CIs + violation-type audit**, and the **Two-Clock point-in-time label-availability experiment** are complete. Evidrava's core protocol remains `DRAFT` and research decision remains `NOT_EVALUATED`.

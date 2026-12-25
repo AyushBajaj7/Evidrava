@@ -1,0 +1,1475 @@
+{
+  "kind": "india-two-clock-label-availability",
+  "created_at_utc": "2026-12-25T00:47:53.699362+00:00",
+  "panel_path": "data\\derived\\panel_monthly\\expanded-v2\\panel_matched.csv",
+  "panel_sha256": "0befde83a1c212eec93311ba4d3c6009ae0b3ca84a80934747bf42ae4ee8c02a",
+  "cohort_sha256": "834182708a083fbc4976d8f08834dc95b23a05beb1a549c2d5fe41a10986818b",
+  "order_date_note": "All 19 included SEBI order dates verified directly against signed PDF signature blocks.",
+  "indusindbk_caveat": "NSE-ORD-015 (INDUSINDBK, 1 row, 2019-04, order date 2022-10-31) was disposed of on PDF p. 33; noted for v3 cleanup.",
+  "china_s1_comparison": {
+    "source": "Luo et al. (2026) PLOS One e0343442 pp. 4-5",
+    "penalty_disclosure_window": "2022-2024",
+    "table8_train_window": "2015-2020",
+    "pct_table8_training_labels_public_in_2020": 0.0
+  },
+  "label_availability_by_cutoff": [
+    {
+      "cutoff": "2020-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 0,
+      "public_trade_based_isins": 0,
+      "public_info_fin_isins": 0,
+      "pre_cutoff_pos_months_eventual": 298,
+      "pre_cutoff_pos_months_public": 0,
+      "pct_pre_cutoff_labels_public": 0.0,
+      "public_symbols": []
+    },
+    {
+      "cutoff": "2021-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 1,
+      "public_trade_based_isins": 1,
+      "public_info_fin_isins": 0,
+      "pre_cutoff_pos_months_eventual": 347,
+      "pre_cutoff_pos_months_public": 22,
+      "pct_pre_cutoff_labels_public": 6.3,
+      "public_symbols": [
+        "VAKRANGEE"
+      ]
+    },
+    {
+      "cutoff": "2022-06-30",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 3,
+      "public_trade_based_isins": 2,
+      "public_info_fin_isins": 1,
+      "pre_cutoff_pos_months_eventual": 371,
+      "pre_cutoff_pos_months_public": 71,
+      "pct_pre_cutoff_labels_public": 19.1,
+      "public_symbols": [
+        "ARCOTECH",
+        "URJA",
+        "VAKRANGEE"
+      ]
+    },
+    {
+      "cutoff": "2022-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 6,
+      "public_trade_based_isins": 2,
+      "public_info_fin_isins": 4,
+      "pre_cutoff_pos_months_eventual": 384,
+      "pre_cutoff_pos_months_public": 157,
+      "pct_pre_cutoff_labels_public": 40.9,
+      "public_symbols": [
+        "ARCOTECH",
+        "CGPOWER",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE"
+      ]
+    },
+    {
+      "cutoff": "2023-03-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 7,
+      "public_trade_based_isins": 2,
+      "public_info_fin_isins": 5,
+      "pre_cutoff_pos_months_eventual": 390,
+      "pre_cutoff_pos_months_public": 161,
+      "pct_pre_cutoff_labels_public": 41.3,
+      "public_symbols": [
+        "ARCOTECH",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE"
+      ]
+    },
+    {
+      "cutoff": "2023-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 10,
+      "public_trade_based_isins": 4,
+      "public_info_fin_isins": 6,
+      "pre_cutoff_pos_months_eventual": 390,
+      "pre_cutoff_pos_months_public": 229,
+      "pct_pre_cutoff_labels_public": 58.7,
+      "public_symbols": [
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ]
+    },
+    {
+      "cutoff": "2024-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 12,
+      "public_trade_based_isins": 4,
+      "public_info_fin_isins": 8,
+      "pre_cutoff_pos_months_eventual": 390,
+      "pre_cutoff_pos_months_public": 253,
+      "pct_pre_cutoff_labels_public": 64.9,
+      "public_symbols": [
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ]
+    },
+    {
+      "cutoff": "2025-06-30",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 14,
+      "public_trade_based_isins": 4,
+      "public_info_fin_isins": 10,
+      "pre_cutoff_pos_months_eventual": 390,
+      "pre_cutoff_pos_months_public": 334,
+      "pct_pre_cutoff_labels_public": 85.6,
+      "public_symbols": [
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "ONELIFECAP",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "SEYAIND",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ]
+    },
+    {
+      "cutoff": "2026-12-31",
+      "total_pos_isins_in_panel": 17,
+      "public_pos_isins_by_cutoff": 17,
+      "public_trade_based_isins": 6,
+      "public_info_fin_isins": 11,
+      "pre_cutoff_pos_months_eventual": 390,
+      "pre_cutoff_pos_months_public": 390,
+      "pct_pre_cutoff_labels_public": 100.0,
+      "public_symbols": [
+        "AKASH",
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "SEYAIND",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ]
+    }
+  ],
+  "calendar_forward_two_clock": [
+    {
+      "cutoff": "2020-12-31",
+      "n_train_months_total": 1788,
+      "n_train_pos_eventual": 298,
+      "n_train_pos_public": 0,
+      "n_train_pos_hidden": 298,
+      "n_test_total": 552,
+      "n_test_pos_eventual": 92,
+      "public_train_isins": [],
+      "feature_sets": {
+        "base_9": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 1788,
+            "n_train_pos": 298,
+            "n_test": 552,
+            "n_test_pos": 92,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6531,
+              "PR-AUC": 0.2077,
+              "PR-AUC-trap": 0.2042,
+              "Recall@10%": 0.0326,
+              "Recall@20%": 0.2283
+            },
+            "CatBoost": {
+              "AUC": 0.6484,
+              "PR-AUC": 0.2349,
+              "PR-AUC-trap": 0.2309,
+              "Recall@10%": 0.0978,
+              "Recall@20%": 0.25
+            }
+          },
+          "two_clock_censored": {
+            "status": "INSUFFICIENT_CLASS_SUPPORT",
+            "n_train": 1490,
+            "n_train_pos": 0,
+            "n_test": 552,
+            "n_test_pos": 92
+          },
+          "two_clock_realtime_neg": {
+            "status": "INSUFFICIENT_CLASS_SUPPORT",
+            "n_train": 1788,
+            "n_train_pos": 0,
+            "n_test": 552,
+            "n_test_pos": 92
+          }
+        },
+        "car_6m": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 1788,
+            "n_train_pos": 298,
+            "n_test": 552,
+            "n_test_pos": 92,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.5974,
+              "PR-AUC": 0.289,
+              "PR-AUC-trap": 0.2858,
+              "Recall@10%": 0.2065,
+              "Recall@20%": 0.337
+            },
+            "CatBoost": {
+              "AUC": 0.6022,
+              "PR-AUC": 0.2564,
+              "PR-AUC-trap": 0.2532,
+              "Recall@10%": 0.1413,
+              "Recall@20%": 0.2717
+            }
+          },
+          "two_clock_censored": {
+            "status": "INSUFFICIENT_CLASS_SUPPORT",
+            "n_train": 1490,
+            "n_train_pos": 0,
+            "n_test": 552,
+            "n_test_pos": 92
+          },
+          "two_clock_realtime_neg": {
+            "status": "INSUFFICIENT_CLASS_SUPPORT",
+            "n_train": 1788,
+            "n_train_pos": 0,
+            "n_test": 552,
+            "n_test_pos": 92
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2021-12-31",
+      "n_train_months_total": 2082,
+      "n_train_pos_eventual": 347,
+      "n_train_pos_public": 22,
+      "n_train_pos_hidden": 325,
+      "n_test_total": 258,
+      "n_test_pos_eventual": 43,
+      "public_train_isins": [
+        "VAKRANGEE"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2082,
+            "n_train_pos": 347,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6782,
+              "PR-AUC": 0.2221,
+              "PR-AUC-trap": 0.2146,
+              "Recall@10%": 0.0465,
+              "Recall@20%": 0.2326
+            },
+            "CatBoost": {
+              "AUC": 0.7177,
+              "PR-AUC": 0.2869,
+              "PR-AUC-trap": 0.2725,
+              "Recall@10%": 0.1395,
+              "Recall@20%": 0.2326
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1757,
+            "n_train_pos": 22,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3468,
+              "PR-AUC": 0.1229,
+              "PR-AUC-trap": 0.1188,
+              "Recall@10%": 0.0233,
+              "Recall@20%": 0.0465
+            },
+            "CatBoost": {
+              "AUC": 0.5217,
+              "PR-AUC": 0.1764,
+              "PR-AUC-trap": 0.1686,
+              "Recall@10%": 0.093,
+              "Recall@20%": 0.186
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2082,
+            "n_train_pos": 22,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3388,
+              "PR-AUC": 0.1213,
+              "PR-AUC-trap": 0.1174,
+              "Recall@10%": 0.0233,
+              "Recall@20%": 0.0465
+            },
+            "CatBoost": {
+              "AUC": 0.509,
+              "PR-AUC": 0.1732,
+              "PR-AUC-trap": 0.1654,
+              "Recall@10%": 0.093,
+              "Recall@20%": 0.2093
+            }
+          }
+        },
+        "car_6m": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2082,
+            "n_train_pos": 347,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6499,
+              "PR-AUC": 0.3717,
+              "PR-AUC-trap": 0.3669,
+              "Recall@10%": 0.2093,
+              "Recall@20%": 0.3256
+            },
+            "CatBoost": {
+              "AUC": 0.6233,
+              "PR-AUC": 0.28,
+              "PR-AUC-trap": 0.2658,
+              "Recall@10%": 0.186,
+              "Recall@20%": 0.2558
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1757,
+            "n_train_pos": 22,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3548,
+              "PR-AUC": 0.1265,
+              "PR-AUC-trap": 0.1216,
+              "Recall@10%": 0.0233,
+              "Recall@20%": 0.0698
+            },
+            "CatBoost": {
+              "AUC": 0.4826,
+              "PR-AUC": 0.1893,
+              "PR-AUC-trap": 0.1765,
+              "Recall@10%": 0.1395,
+              "Recall@20%": 0.2558
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2082,
+            "n_train_pos": 22,
+            "n_test": 258,
+            "n_test_pos": 43,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3493,
+              "PR-AUC": 0.1254,
+              "PR-AUC-trap": 0.1205,
+              "Recall@10%": 0.0233,
+              "Recall@20%": 0.0698
+            },
+            "CatBoost": {
+              "AUC": 0.464,
+              "PR-AUC": 0.1785,
+              "PR-AUC-trap": 0.1691,
+              "Recall@10%": 0.1628,
+              "Recall@20%": 0.2558
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2022-06-30",
+      "n_train_months_total": 2226,
+      "n_train_pos_eventual": 371,
+      "n_train_pos_public": 71,
+      "n_train_pos_hidden": 300,
+      "n_test_total": 114,
+      "n_test_pos_eventual": 19,
+      "public_train_isins": [
+        "ARCOTECH",
+        "URJA",
+        "VAKRANGEE"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2226,
+            "n_train_pos": 371,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.7324,
+              "PR-AUC": 0.2611,
+              "PR-AUC-trap": 0.2464,
+              "Recall@10%": 0.0526,
+              "Recall@20%": 0.2632
+            },
+            "CatBoost": {
+              "AUC": 0.7657,
+              "PR-AUC": 0.3051,
+              "PR-AUC-trap": 0.2852,
+              "Recall@10%": 0.1053,
+              "Recall@20%": 0.3158
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1926,
+            "n_train_pos": 71,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3922,
+              "PR-AUC": 0.1368,
+              "PR-AUC-trap": 0.1268,
+              "Recall@10%": 0.0526,
+              "Recall@20%": 0.0526
+            },
+            "CatBoost": {
+              "AUC": 0.564,
+              "PR-AUC": 0.2047,
+              "PR-AUC-trap": 0.1892,
+              "Recall@10%": 0.1053,
+              "Recall@20%": 0.2632
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2226,
+            "n_train_pos": 71,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.3856,
+              "PR-AUC": 0.134,
+              "PR-AUC-trap": 0.1251,
+              "Recall@10%": 0.0526,
+              "Recall@20%": 0.0526
+            },
+            "CatBoost": {
+              "AUC": 0.5828,
+              "PR-AUC": 0.2235,
+              "PR-AUC-trap": 0.2023,
+              "Recall@10%": 0.1053,
+              "Recall@20%": 0.3158
+            }
+          }
+        },
+        "car_6m": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2226,
+            "n_train_pos": 371,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6632,
+              "PR-AUC": 0.2861,
+              "PR-AUC-trap": 0.2731,
+              "Recall@10%": 0.1053,
+              "Recall@20%": 0.3158
+            },
+            "CatBoost": {
+              "AUC": 0.6316,
+              "PR-AUC": 0.2263,
+              "PR-AUC-trap": 0.2057,
+              "Recall@10%": 0.1053,
+              "Recall@20%": 0.2632
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1926,
+            "n_train_pos": 71,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.559,
+              "PR-AUC": 0.2347,
+              "PR-AUC-trap": 0.2085,
+              "Recall@10%": 0.1579,
+              "Recall@20%": 0.3158
+            },
+            "CatBoost": {
+              "AUC": 0.5928,
+              "PR-AUC": 0.2296,
+              "PR-AUC-trap": 0.2105,
+              "Recall@10%": 0.1579,
+              "Recall@20%": 0.3158
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2226,
+            "n_train_pos": 71,
+            "n_test": 114,
+            "n_test_pos": 19,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.5424,
+              "PR-AUC": 0.2102,
+              "PR-AUC-trap": 0.1863,
+              "Recall@10%": 0.0526,
+              "Recall@20%": 0.2632
+            },
+            "CatBoost": {
+              "AUC": 0.5773,
+              "PR-AUC": 0.2362,
+              "PR-AUC-trap": 0.2133,
+              "Recall@10%": 0.1579,
+              "Recall@20%": 0.3158
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2022-12-31",
+      "n_train_months_total": 2304,
+      "n_train_pos_eventual": 384,
+      "n_train_pos_public": 157,
+      "n_train_pos_hidden": 227,
+      "n_test_total": 36,
+      "n_test_pos_eventual": 6,
+      "public_train_isins": [
+        "ARCOTECH",
+        "CGPOWER",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2304,
+            "n_train_pos": 384,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6667,
+              "PR-AUC": 0.2519,
+              "PR-AUC-trap": 0.2139,
+              "Recall@10%": 0.0,
+              "Recall@20%": 0.1667
+            },
+            "CatBoost": {
+              "AUC": 0.7389,
+              "PR-AUC": 0.2907,
+              "PR-AUC-trap": 0.2506,
+              "Recall@10%": 0.0,
+              "Recall@20%": 0.1667
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 2077,
+            "n_train_pos": 157,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.65,
+              "PR-AUC": 0.2949,
+              "PR-AUC-trap": 0.229,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.1667
+            },
+            "CatBoost": {
+              "AUC": 0.8222,
+              "PR-AUC": 0.4205,
+              "PR-AUC-trap": 0.3449,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.5
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2304,
+            "n_train_pos": 157,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6556,
+              "PR-AUC": 0.3143,
+              "PR-AUC-trap": 0.2452,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.3333
+            },
+            "CatBoost": {
+              "AUC": 0.7833,
+              "PR-AUC": 0.3926,
+              "PR-AUC-trap": 0.3175,
+              "Recall@10%": 0.3333,
+              "Recall@20%": 0.3333
+            }
+          }
+        },
+        "car_6m": {
+          "hindsight_paper_split": {
+            "status": "OK",
+            "n_train": 2304,
+            "n_train_pos": 384,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.6222,
+              "PR-AUC": 0.2268,
+              "PR-AUC-trap": 0.1882,
+              "Recall@10%": 0.0,
+              "Recall@20%": 0.1667
+            },
+            "CatBoost": {
+              "AUC": 0.6111,
+              "PR-AUC": 0.2177,
+              "PR-AUC-trap": 0.1828,
+              "Recall@10%": 0.0,
+              "Recall@20%": 0.1667
+            }
+          },
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 2077,
+            "n_train_pos": 157,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.5167,
+              "PR-AUC": 0.2408,
+              "PR-AUC-trap": 0.1794,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.1667
+            },
+            "CatBoost": {
+              "AUC": 0.7667,
+              "PR-AUC": 0.3834,
+              "PR-AUC-trap": 0.3215,
+              "Recall@10%": 0.3333,
+              "Recall@20%": 0.5
+            }
+          },
+          "two_clock_realtime_neg": {
+            "status": "OK",
+            "n_train": 2304,
+            "n_train_pos": 157,
+            "n_test": 36,
+            "n_test_pos": 6,
+            "test_base_rate": 0.1667,
+            "Logit": {
+              "AUC": 0.4889,
+              "PR-AUC": 0.3161,
+              "PR-AUC-trap": 0.297,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.1667
+            },
+            "CatBoost": {
+              "AUC": 0.75,
+              "PR-AUC": 0.3702,
+              "PR-AUC-trap": 0.3166,
+              "Recall@10%": 0.1667,
+              "Recall@20%": 0.6667
+            }
+          }
+        }
+      }
+    }
+  ],
+  "order_discovery_forward_two_clock": [
+    {
+      "cutoff": "2021-12-31",
+      "n_public_pos_isins": 1,
+      "n_future_pos_isins": 16,
+      "n_public_pos_months": 22,
+      "n_future_pos_months": 368,
+      "public_isins": [
+        "VAKRANGEE"
+      ],
+      "future_isins": [
+        "AKASH",
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "SEYAIND",
+        "URJA",
+        "VISHAL"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1004,
+            "n_train_pos": 22,
+            "n_test": 1336,
+            "n_test_pos": 368,
+            "test_base_rate": 0.2754,
+            "Logit": {
+              "AUC": 0.3458,
+              "PR-AUC": 0.2104,
+              "PR-AUC-trap": 0.2091,
+              "Recall@10%": 0.0571,
+              "Recall@20%": 0.1114
+            },
+            "CatBoost": {
+              "AUC": 0.5138,
+              "PR-AUC": 0.273,
+              "PR-AUC-trap": 0.2716,
+              "Recall@10%": 0.087,
+              "Recall@20%": 0.1848
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 22,
+            "n_test": 1336,
+            "n_test_pos": 368,
+            "test_base_rate": 0.2754,
+            "Logit": {
+              "AUC": 0.314,
+              "PR-AUC": 0.1999,
+              "PR-AUC-trap": 0.1987,
+              "Recall@10%": 0.0516,
+              "Recall@20%": 0.0897
+            },
+            "CatBoost": {
+              "AUC": 0.4833,
+              "PR-AUC": 0.2552,
+              "PR-AUC-trap": 0.254,
+              "Recall@10%": 0.0788,
+              "Recall@20%": 0.1603
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1004,
+            "n_train_pos": 22,
+            "n_test": 1336,
+            "n_test_pos": 368,
+            "test_base_rate": 0.2754,
+            "Logit": {
+              "AUC": 0.33,
+              "PR-AUC": 0.2119,
+              "PR-AUC-trap": 0.2103,
+              "Recall@10%": 0.0571,
+              "Recall@20%": 0.106
+            },
+            "CatBoost": {
+              "AUC": 0.4676,
+              "PR-AUC": 0.2641,
+              "PR-AUC-trap": 0.2621,
+              "Recall@10%": 0.1005,
+              "Recall@20%": 0.1848
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 22,
+            "n_test": 1336,
+            "n_test_pos": 368,
+            "test_base_rate": 0.2754,
+            "Logit": {
+              "AUC": 0.3187,
+              "PR-AUC": 0.2044,
+              "PR-AUC-trap": 0.2029,
+              "Recall@10%": 0.0462,
+              "Recall@20%": 0.0897
+            },
+            "CatBoost": {
+              "AUC": 0.4708,
+              "PR-AUC": 0.2536,
+              "PR-AUC-trap": 0.2525,
+              "Recall@10%": 0.0897,
+              "Recall@20%": 0.1739
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2022-06-30",
+      "n_public_pos_isins": 3,
+      "n_future_pos_isins": 14,
+      "n_public_pos_months": 71,
+      "n_future_pos_months": 319,
+      "public_isins": [
+        "ARCOTECH",
+        "URJA",
+        "VAKRANGEE"
+      ],
+      "future_isins": [
+        "AKASH",
+        "AKG",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "SEYAIND",
+        "VISHAL"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1053,
+            "n_train_pos": 71,
+            "n_test": 1287,
+            "n_test_pos": 319,
+            "test_base_rate": 0.2479,
+            "Logit": {
+              "AUC": 0.3746,
+              "PR-AUC": 0.2143,
+              "PR-AUC-trap": 0.212,
+              "Recall@10%": 0.0972,
+              "Recall@20%": 0.1536
+            },
+            "CatBoost": {
+              "AUC": 0.4807,
+              "PR-AUC": 0.2505,
+              "PR-AUC-trap": 0.2491,
+              "Recall@10%": 0.0972,
+              "Recall@20%": 0.2006
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 71,
+            "n_test": 1287,
+            "n_test_pos": 319,
+            "test_base_rate": 0.2479,
+            "Logit": {
+              "AUC": 0.3422,
+              "PR-AUC": 0.1983,
+              "PR-AUC-trap": 0.1962,
+              "Recall@10%": 0.069,
+              "Recall@20%": 0.1285
+            },
+            "CatBoost": {
+              "AUC": 0.4438,
+              "PR-AUC": 0.2137,
+              "PR-AUC-trap": 0.2123,
+              "Recall@10%": 0.0533,
+              "Recall@20%": 0.1348
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1053,
+            "n_train_pos": 71,
+            "n_test": 1287,
+            "n_test_pos": 319,
+            "test_base_rate": 0.2479,
+            "Logit": {
+              "AUC": 0.6153,
+              "PR-AUC": 0.334,
+              "PR-AUC-trap": 0.3316,
+              "Recall@10%": 0.1724,
+              "Recall@20%": 0.2821
+            },
+            "CatBoost": {
+              "AUC": 0.6051,
+              "PR-AUC": 0.3268,
+              "PR-AUC-trap": 0.3246,
+              "Recall@10%": 0.1505,
+              "Recall@20%": 0.279
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 71,
+            "n_test": 1287,
+            "n_test_pos": 319,
+            "test_base_rate": 0.2479,
+            "Logit": {
+              "AUC": 0.5483,
+              "PR-AUC": 0.2915,
+              "PR-AUC-trap": 0.2891,
+              "Recall@10%": 0.1411,
+              "Recall@20%": 0.2288
+            },
+            "CatBoost": {
+              "AUC": 0.5314,
+              "PR-AUC": 0.2453,
+              "PR-AUC-trap": 0.2441,
+              "Recall@10%": 0.0752,
+              "Recall@20%": 0.1724
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2022-12-31",
+      "n_public_pos_isins": 6,
+      "n_future_pos_isins": 11,
+      "n_public_pos_months": 157,
+      "n_future_pos_months": 233,
+      "public_isins": [
+        "ARCOTECH",
+        "CGPOWER",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE"
+      ],
+      "future_isins": [
+        "AKASH",
+        "AKG",
+        "BCG",
+        "COFFEEDAY",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SEYAIND",
+        "VISHAL"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1139,
+            "n_train_pos": 157,
+            "n_test": 1201,
+            "n_test_pos": 233,
+            "test_base_rate": 0.194,
+            "Logit": {
+              "AUC": 0.6094,
+              "PR-AUC": 0.2543,
+              "PR-AUC-trap": 0.2515,
+              "Recall@10%": 0.1416,
+              "Recall@20%": 0.2747
+            },
+            "CatBoost": {
+              "AUC": 0.4799,
+              "PR-AUC": 0.2086,
+              "PR-AUC-trap": 0.2067,
+              "Recall@10%": 0.1116,
+              "Recall@20%": 0.2017
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 157,
+            "n_test": 1201,
+            "n_test_pos": 233,
+            "test_base_rate": 0.194,
+            "Logit": {
+              "AUC": 0.5022,
+              "PR-AUC": 0.2047,
+              "PR-AUC-trap": 0.2022,
+              "Recall@10%": 0.103,
+              "Recall@20%": 0.2146
+            },
+            "CatBoost": {
+              "AUC": 0.413,
+              "PR-AUC": 0.1575,
+              "PR-AUC-trap": 0.156,
+              "Recall@10%": 0.03,
+              "Recall@20%": 0.1245
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1139,
+            "n_train_pos": 157,
+            "n_test": 1201,
+            "n_test_pos": 233,
+            "test_base_rate": 0.194,
+            "Logit": {
+              "AUC": 0.6347,
+              "PR-AUC": 0.2725,
+              "PR-AUC-trap": 0.2697,
+              "Recall@10%": 0.1631,
+              "Recall@20%": 0.3219
+            },
+            "CatBoost": {
+              "AUC": 0.5399,
+              "PR-AUC": 0.2332,
+              "PR-AUC-trap": 0.23,
+              "Recall@10%": 0.1202,
+              "Recall@20%": 0.2103
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 157,
+            "n_test": 1201,
+            "n_test_pos": 233,
+            "test_base_rate": 0.194,
+            "Logit": {
+              "AUC": 0.6057,
+              "PR-AUC": 0.2531,
+              "PR-AUC-trap": 0.2505,
+              "Recall@10%": 0.1416,
+              "Recall@20%": 0.3133
+            },
+            "CatBoost": {
+              "AUC": 0.4923,
+              "PR-AUC": 0.1768,
+              "PR-AUC-trap": 0.1755,
+              "Recall@10%": 0.0515,
+              "Recall@20%": 0.1245
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2023-06-30",
+      "n_public_pos_isins": 9,
+      "n_future_pos_isins": 8,
+      "n_public_pos_months": 225,
+      "n_future_pos_months": 165,
+      "public_isins": [
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ],
+      "future_isins": [
+        "AKASH",
+        "AKG",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SEYAIND"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1207,
+            "n_train_pos": 225,
+            "n_test": 1133,
+            "n_test_pos": 165,
+            "test_base_rate": 0.1456,
+            "Logit": {
+              "AUC": 0.7542,
+              "PR-AUC": 0.2663,
+              "PR-AUC-trap": 0.2631,
+              "Recall@10%": 0.1758,
+              "Recall@20%": 0.4
+            },
+            "CatBoost": {
+              "AUC": 0.6382,
+              "PR-AUC": 0.2146,
+              "PR-AUC-trap": 0.2119,
+              "Recall@10%": 0.1636,
+              "Recall@20%": 0.2909
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 225,
+            "n_test": 1133,
+            "n_test_pos": 165,
+            "test_base_rate": 0.1456,
+            "Logit": {
+              "AUC": 0.7452,
+              "PR-AUC": 0.2556,
+              "PR-AUC-trap": 0.2527,
+              "Recall@10%": 0.1576,
+              "Recall@20%": 0.3879
+            },
+            "CatBoost": {
+              "AUC": 0.5257,
+              "PR-AUC": 0.1403,
+              "PR-AUC-trap": 0.139,
+              "Recall@10%": 0.0303,
+              "Recall@20%": 0.1576
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1207,
+            "n_train_pos": 225,
+            "n_test": 1133,
+            "n_test_pos": 165,
+            "test_base_rate": 0.1456,
+            "Logit": {
+              "AUC": 0.6899,
+              "PR-AUC": 0.2736,
+              "PR-AUC-trap": 0.2697,
+              "Recall@10%": 0.2,
+              "Recall@20%": 0.4121
+            },
+            "CatBoost": {
+              "AUC": 0.5812,
+              "PR-AUC": 0.2221,
+              "PR-AUC-trap": 0.2174,
+              "Recall@10%": 0.1879,
+              "Recall@20%": 0.2909
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 225,
+            "n_test": 1133,
+            "n_test_pos": 165,
+            "test_base_rate": 0.1456,
+            "Logit": {
+              "AUC": 0.6798,
+              "PR-AUC": 0.261,
+              "PR-AUC-trap": 0.2572,
+              "Recall@10%": 0.2121,
+              "Recall@20%": 0.4
+            },
+            "CatBoost": {
+              "AUC": 0.4846,
+              "PR-AUC": 0.1358,
+              "PR-AUC-trap": 0.134,
+              "Recall@10%": 0.0727,
+              "Recall@20%": 0.1636
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2023-12-31",
+      "n_public_pos_isins": 10,
+      "n_future_pos_isins": 7,
+      "n_public_pos_months": 229,
+      "n_future_pos_months": 161,
+      "public_isins": [
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ],
+      "future_isins": [
+        "AKASH",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "RHFL",
+        "ROHLTD",
+        "SEYAIND"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1211,
+            "n_train_pos": 229,
+            "n_test": 1129,
+            "n_test_pos": 161,
+            "test_base_rate": 0.1426,
+            "Logit": {
+              "AUC": 0.7598,
+              "PR-AUC": 0.2648,
+              "PR-AUC-trap": 0.2615,
+              "Recall@10%": 0.1863,
+              "Recall@20%": 0.4161
+            },
+            "CatBoost": {
+              "AUC": 0.631,
+              "PR-AUC": 0.1975,
+              "PR-AUC-trap": 0.1942,
+              "Recall@10%": 0.1553,
+              "Recall@20%": 0.2857
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 229,
+            "n_test": 1129,
+            "n_test_pos": 161,
+            "test_base_rate": 0.1426,
+            "Logit": {
+              "AUC": 0.7571,
+              "PR-AUC": 0.2592,
+              "PR-AUC-trap": 0.256,
+              "Recall@10%": 0.1739,
+              "Recall@20%": 0.3975
+            },
+            "CatBoost": {
+              "AUC": 0.5213,
+              "PR-AUC": 0.1365,
+              "PR-AUC-trap": 0.1351,
+              "Recall@10%": 0.0435,
+              "Recall@20%": 0.1429
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1211,
+            "n_train_pos": 229,
+            "n_test": 1129,
+            "n_test_pos": 161,
+            "test_base_rate": 0.1426,
+            "Logit": {
+              "AUC": 0.6976,
+              "PR-AUC": 0.2722,
+              "PR-AUC-trap": 0.2683,
+              "Recall@10%": 0.205,
+              "Recall@20%": 0.4037
+            },
+            "CatBoost": {
+              "AUC": 0.567,
+              "PR-AUC": 0.202,
+              "PR-AUC-trap": 0.1981,
+              "Recall@10%": 0.1925,
+              "Recall@20%": 0.2671
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 229,
+            "n_test": 1129,
+            "n_test_pos": 161,
+            "test_base_rate": 0.1426,
+            "Logit": {
+              "AUC": 0.6928,
+              "PR-AUC": 0.2626,
+              "PR-AUC-trap": 0.2589,
+              "Recall@10%": 0.2112,
+              "Recall@20%": 0.4161
+            },
+            "CatBoost": {
+              "AUC": 0.482,
+              "PR-AUC": 0.1344,
+              "PR-AUC-trap": 0.1326,
+              "Recall@10%": 0.0807,
+              "Recall@20%": 0.1925
+            }
+          }
+        }
+      }
+    },
+    {
+      "cutoff": "2024-12-31",
+      "n_public_pos_isins": 12,
+      "n_future_pos_isins": 5,
+      "n_public_pos_months": 253,
+      "n_future_pos_months": 137,
+      "public_isins": [
+        "AKG",
+        "ARCOTECH",
+        "BCG",
+        "CGPOWER",
+        "COFFEEDAY",
+        "INDUSINDBK",
+        "RHFL",
+        "ROHLTD",
+        "SECURKLOUD",
+        "URJA",
+        "VAKRANGEE",
+        "VISHAL"
+      ],
+      "future_isins": [
+        "AKASH",
+        "MOKSH",
+        "ONELIFECAP",
+        "RAJESHEXPO",
+        "SEYAIND"
+      ],
+      "feature_sets": {
+        "base_9": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1235,
+            "n_train_pos": 253,
+            "n_test": 1105,
+            "n_test_pos": 137,
+            "test_base_rate": 0.124,
+            "Logit": {
+              "AUC": 0.7707,
+              "PR-AUC": 0.2449,
+              "PR-AUC-trap": 0.2412,
+              "Recall@10%": 0.1971,
+              "Recall@20%": 0.438
+            },
+            "CatBoost": {
+              "AUC": 0.5939,
+              "PR-AUC": 0.1716,
+              "PR-AUC-trap": 0.1674,
+              "Recall@10%": 0.146,
+              "Recall@20%": 0.2336
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 253,
+            "n_test": 1105,
+            "n_test_pos": 137,
+            "test_base_rate": 0.124,
+            "Logit": {
+              "AUC": 0.7604,
+              "PR-AUC": 0.2326,
+              "PR-AUC-trap": 0.2292,
+              "Recall@10%": 0.1752,
+              "Recall@20%": 0.4161
+            },
+            "CatBoost": {
+              "AUC": 0.4772,
+              "PR-AUC": 0.1095,
+              "PR-AUC-trap": 0.1079,
+              "Recall@10%": 0.0584,
+              "Recall@20%": 0.0949
+            }
+          }
+        },
+        "car_6m": {
+          "two_clock_censored": {
+            "status": "OK",
+            "n_train": 1235,
+            "n_train_pos": 253,
+            "n_test": 1105,
+            "n_test_pos": 137,
+            "test_base_rate": 0.124,
+            "Logit": {
+              "AUC": 0.6861,
+              "PR-AUC": 0.2509,
+              "PR-AUC-trap": 0.2466,
+              "Recall@10%": 0.219,
+              "Recall@20%": 0.4161
+            },
+            "CatBoost": {
+              "AUC": 0.5515,
+              "PR-AUC": 0.18,
+              "PR-AUC-trap": 0.1747,
+              "Recall@10%": 0.1825,
+              "Recall@20%": 0.2628
+            }
+          },
+          "two_clock_realtime_neg_future_as_0": {
+            "status": "OK",
+            "n_train": 1372,
+            "n_train_pos": 253,
+            "n_test": 1105,
+            "n_test_pos": 137,
+            "test_base_rate": 0.124,
+            "Logit": {
+              "AUC": 0.6759,
+              "PR-AUC": 0.2357,
+              "PR-AUC-trap": 0.2314,
+              "Recall@10%": 0.219,
+              "Recall@20%": 0.4088
+            },
+            "CatBoost": {
+              "AUC": 0.4591,
+              "PR-AUC": 0.1097,
+              "PR-AUC-trap": 0.1081,
+              "Recall@10%": 0.0803,
+              "Recall@20%": 0.1825
+            }
+          }
+        }
+      }
+    }
+  ]
+}

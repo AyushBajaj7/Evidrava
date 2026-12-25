@@ -64,6 +64,10 @@ class FrontendHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if parsed.path == "/favicon.ico" and not parsed.query:
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.end_headers()
+            return
         if parsed.query:
             self.send_error(HTTPStatus.BAD_REQUEST, "Query parameters are not supported by the local console")
             return

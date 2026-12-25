@@ -2,7 +2,7 @@
 
 **A Point-in-Time Market Evidence Benchmark**
 
-**Evidrava** is the finalized project name. The current local software version is **0.7.2**. This is an independent research project using public SEBI sources, with no claim of regulatory affiliation.
+**Evidrava** is the finalized project name. The current local software version is **0.7.3**. This is an independent research project using public SEBI sources, with no claim of regulatory affiliation.
 
 Evidrava builds a fair historical test for trading-anomaly detectors using public orders from the Securities and Exchange Board of India (SEBI). An order may describe conduct years after it happened. A model tested on 2019 data must not receive facts that first became public in 2024. Otherwise it has effectively seen the answers before the exam. This is **hindsight leakage**.
 
@@ -166,6 +166,24 @@ The [predecessor review](pilot/screening/predecessor-review-2026-11-15.html) add
 6. Evaluate statistical rules and Isolation Forest where the data support them. Defer H1 if suitable historical training labels are unavailable.
 
 The 20-hour engineering increment remains a planning cap. Earlier work was not timed. New session records distinguish observed agent elapsed time from human active effort. No completed-audit or research-release claim is made while reviewer capacity remains unconfirmed. [Pilot Plan](docs/pilot-plan.md)
+
+## Base-Paper Reproduction (China S1) & Indian 9-Feature Adaptation
+
+Alongside the core SEBI Episode Registry pilot (`DRAFT` / `NOT_EVALUATED`), this repository reproduces the numerical baselines of **Luo et al. (*PLOS One*, Aug 2026, `10.1371/journal.pone.0343442`)** on China's public S1 Data (`15` features) and builds an **Indian market adaptation** (`expanded-v2`: `2,340` firm–months, `9` of `15` features, short NSE/BSE announcement summaries, no Eastmoney Guba retail-forum data).
+
+- **Reproduce the base-paper S1 download:** `python scripts/download_base_paper_data.py` (verifies `SHA-256: 4ed0074e...29547` of `relevant data.xlsx`).
+- **Tracked reproducibility artifacts:** [`data/raw/sebi_orders/verified_indian_cohort_v2.csv`](data/raw/sebi_orders/verified_indian_cohort_v2.csv) and compact result JSONs under `runs/` (raw Bhavcopy ZIPs, large panels, and `expanded-v2.zip` remain gitignored).
+- **Key findings:**
+  1. **50-split grouped CIs (`Nadeau–Bengio`):** CatBoost **loses its advantage** once issuer overlap is removed — China S1 ties `Logit` (`0.6635` vs. `0.6514`, `p_NB = 0.72`); India `expanded-v2` drops to `0.5426` vs. `0.6403` (`p_NB = 0.0498`, wide spread).
+  2. **Two-Clock label-availability test:** At `2020-12-31`, **`0 / 17`** Indian SEBI orders (`0 / 298` positive months) were public — matching Luo et al. Table 8 (`2022–2024` CSRC disclosures). Under real-time PU-contaminated labels (`y = 0` for unannounced future orders), `Logit` barely moves (`0.771 → 0.760` AUC at `2024-12-31`) while `CatBoost` falls to `0.477`.
+  3. **Violation-type disclosure:** `expanded-v2` holds `305/390` (`78.2%`) `info_financial_pfutp` months vs. `85/390` (`21.8%`) `trade_based_pfutp` months; metrics are reported separately (with `INDUSINDBK`, disposed of on PDF p. 33, noted explicitly).
+
+| Document | Read it for |
+| --- | --- |
+| [Two-Clock & Rigor Audit](docs/two-clock-and-rigor-audit.md) | Two-Clock public-order results, 50-split Nadeau–Bengio CIs, violation-type split, and trade-based expansion queue. |
+| [Base-Paper Spec & Runs](docs/base-paper-replication.md) | China S1 numerical reproduction + Indian 9-feature adaptation (`pilot-v2`, `expanded-v1`, `expanded-v2`). |
+| [Phase 4 Explained](docs/phase4-results-explained.md) | Colab T4 GPU `ProsusAI/finbert` `BERT+MIL` and `BERT+MIL+MLP` fusion + 78-row attention audit. |
+| [Phase 5 Ablations](docs/phase5-ablations.md) | Rolling `CAR_6m`/`CAR_12m`, boilerplate stripping (`30.2%`), and India-specific `BE/BZ` surveillance signals. |
 
 ## Project documents
 

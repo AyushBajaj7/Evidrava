@@ -1,0 +1,7 @@
+{
+  "kind": "india-replication-baseline",
+  "files": {
+    "catboost_shap_importance.png": "dc8c0a391e030b57a5378ff43f9c724e64bfa4a2b747c5fb9cac195f56a985d0",
+    "results.json": "31b9238d84aa5a1a3549e552b1130d12a544f93181ea6e59c51041a1f5e95a18"
+  }
+}

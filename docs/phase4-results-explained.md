@@ -3,7 +3,7 @@
 **Run folder:** `runs/india-phase4-finbert-01/` (local, gitignored)  
 **Base paper:** Yuting Luo, Jian Zhang, Changlu Zhang, & Zhichao Ma (2026). *"Risk assessment of stock market manipulation through the fusion of multi-source textual and trading data: Evidence from China's A-share market."* *PLOS One* 21(8): e0343442.  
 **Execution:** Google Colab **T4 GPU** (`cuda`) · **Encoder:** frozen `ProsusAI/finbert` (`768`-dim `[CLS]`) · **Date:** `2026-12-23`  
-**Status:** Faithful base-paper replication Phases 0–4 **complete**. Core Evidrava protocol remains `DRAFT` / `NOT_EVALUATED`.
+**Status:** China S1 numerical reproduction + Indian **9-feature adaptation** Phases 0–4 complete (see [`two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md) for 50-split CIs, violation-type breakdown, and the Two-Clock label-availability experiment). Core Evidrava protocol remains `DRAFT` / `NOT_EVALUATED`.
 
 ![India expanded-v2: Random vs. Issuer-Grouped AUC (ProsusAI/finbert)](assets/phase4_comparison.png)
 
@@ -16,7 +16,7 @@ We tested all four models from Luo et al. (2026) — **Logit**, **CatBoost**, **
 The experiment tells **three clear, unmistakable stories**:
 
 1. **Random splitting creates an illusion of high accuracy.** Under the base paper's random 80/20 firm–month split (`100.0%` of positive test stocks already appear as positives in training), `CatBoost` looks strongest (`0.8085` AUC / `0.4790` PR-AUC), followed by `BERT+MIL+MLP` (`0.7617`), `Logit` (`0.7598`), and `BERT+MIL` (`0.6331`).
-2. **When tested on *unseen* companies (`0.0%` issuer overlap), every complex model collapses below simple `Logit`.**
+2. **When tested on *unseen* companies (`0.0%` issuer overlap), `CatBoost` and `BERT+MIL` lose their random-split advantage** (with wide `±0.11–0.17` SD across these 5 seeds because only `17` violating ISINs exist; see [`two-clock-and-rigor-audit.md`](two-clock-and-rigor-audit.md) for `50`-split Nadeau–Bengio CIs):
    - **`Logit`** stays virtually flat: AUC `0.7598 → 0.7336` (`−0.026`), PR-AUC `0.3731 → 0.3617` (`−0.011`) — **winning every single metric**.
    - **`CatBoost`** drops sharply: AUC `0.8085 → 0.6510` (`−0.158`), PR-AUC `0.4790 → 0.2690` (`−43.8%`).
    - **`BERT+MIL` (text-only)** collapses to **random chance**: AUC `0.6331 → 0.5122` (`−0.121`), PR-AUC `0.2735 → 0.1710` (the class base rate is `1/6 = 0.1667`).
@@ -91,7 +91,7 @@ Notice **why** grouped CV has `±0.11–0.17` SD: with `17` positive issuers, ea
 **Why is China's `BERT+MIL` higher (`0.8296` vs. `0.6331`)?** Three concrete reasons:
 1. **Text depth:** China used **full Chinese corporate announcement bodies**; our Phase 4a bundle uses **NSE/BSE summary snippets (`attchmntText` / `HEADLINE`, median `157` chars)** — full PDF extraction is planned for Phase 4b.
 2. **Missing Guba modality in India:** China's fusion vector included `6` Eastmoney Guba retail forum variables (which accounted for `~32%` of SHAP importance); India uses `2` free modalities (`9` features).
-3. **Issuer memorization in random splits:** Even in China S1, `90.36%` of positive test stocks already appear in training under random splitting — and when we remove that overlap, `CatBoost` drops below `Logit` in **both** China (`0.6418` vs. `0.6495`) and India (`0.6510` vs. `0.7336`).
+3. **Issuer memorization in random splits:** Even in China S1, `94.1%` of positive test firm–months belong to companies already positive in training (`50` splits; `90.4%` on `5` seeds). Once that overlap is removed, **`CatBoost` loses its advantage**: on China S1 `50`-split grouped CV it ties `Logit` (`0.6635` vs. `0.6514`, `p_NB = 0.72`), and on India `expanded-v2` `50`-split grouped CV it scores lower (`0.5426` vs. `0.6403`, `p_NB = 0.0498`, wide spread). Note also that `305/390` (`78.2%`) Indian positive months are `info_financial_pfutp` disclosures rather than `trade_based_pfutp` (`85/390`).
 
 ---
 

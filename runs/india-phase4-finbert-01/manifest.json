@@ -1,0 +1,10 @@
+{
+  "kind": "india-phase4-finbert",
+  "encoder": "ProsusAI/finbert",
+  "files": {
+    "attention_examples.csv": "6e98071112936eabff04cb5fda01b2154d6636c410b802a90094c0633e22b87a",
+    "expanded-v2.zip": "d9b963b466b9105646bcbbaac933e58687b26291ee49ddd3db4c403496c54060",
+    "phase4_comparison.png": "46ed494da5e37e4b26412f2e1cfb6e035d8d178cf0634a200ceefef33fdc9d74",
+    "phase4_results.json": "611cc2e68fea7ba125e65873e54d8faa8d2597d24399c5508bfe9be0bd1fbb6e"
+  }
+}
